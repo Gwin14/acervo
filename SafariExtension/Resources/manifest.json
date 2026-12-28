@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "default_locale": "pt_BR",
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "1.0",
+  "icons": { "48": "images/icon-48.png", "96": "images/icon-96.png", "128": "images/icon-128.png", "256": "images/icon-256.png", "512": "images/icon-512.png" },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "__MSG_save__", "default_icon": "images/toolbar.svg" },
+  "commands": { "save-page": { "suggested_key": { "default": "Alt+Shift+A" }, "description": "__MSG_save__" } },
+  "permissions": ["activeTab", "contextMenus", "nativeMessaging", "scripting"]
+}

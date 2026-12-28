@@ -1,0 +1,20 @@
+{
+  "fill" : { "automatic-gradient" : "extended-srgb:0.11400,0.41600,0.29400,1.00000" },
+  "groups" : [
+    {
+      "name" : "Pocket",
+      "layers" : [ { "image-name" : "pocket.svg", "name" : "pocket", "glass" : true } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "specular" : true,
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "name" : "Card",
+      "layers" : [ { "image-name" : "stamp.svg", "name" : "stamp", "glass" : false }, { "image-name" : "card.svg", "name" : "card", "glass" : true } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.4 },
+      "specular" : true,
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}

@@ -1,0 +1,55 @@
+{
+  "name": {
+    "message": "Acervo"
+  },
+  "description": {
+    "message": "Save pages, links and images to your library."
+  },
+  "save": {
+    "message": "Save to Acervo"
+  },
+  "save_link": {
+    "message": "Save link to Acervo"
+  },
+  "save_image": {
+    "message": "Save image to Acervo"
+  },
+  "save_page": {
+    "message": "Save page to Acervo"
+  },
+  "saving": {
+    "message": "Saving"
+  },
+  "saved": {
+    "message": "Saved to $KIND$",
+    "placeholders": {
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Couldn’t save this just now"
+  },
+  "note": {
+    "message": "Add a note"
+  },
+  "no_shelf": {
+    "message": "No collection"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "refused": {
+    "message": "This tab has no web address"
+  },
+  "refused_why": {
+    "message": "Open a website and try again."
+  },
+  "failed_why": {
+    "message": "Open Acervo once and try again."
+  },
+  "again": {
+    "message": "Try again"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": {
+    "message": "Acervo"
+  },
+  "description": {
+    "message": "Guarde páginas, links e imagens na sua biblioteca."
+  },
+  "save": {
+    "message": "Guardar no Acervo"
+  },
+  "save_link": {
+    "message": "Guardar link no Acervo"
+  },
+  "save_image": {
+    "message": "Guardar imagem no Acervo"
+  },
+  "save_page": {
+    "message": "Guardar página no Acervo"
+  },
+  "saving": {
+    "message": "Guardando"
+  },
+  "saved": {
+    "message": "Guardado em $KIND$",
+    "placeholders": {
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Não deu para guardar agora"
+  },
+  "note": {
+    "message": "Adicionar uma nota"
+  },
+  "no_shelf": {
+    "message": "Sem coleção"
+  },
+  "done": {
+    "message": "Concluir"
+  },
+  "refused": {
+    "message": "Esta aba não tem endereço na web"
+  },
+  "refused_why": {
+    "message": "Abra um site e tente de novo."
+  },
+  "failed_why": {
+    "message": "Abra o Acervo uma vez e tente de novo."
+  },
+  "again": {
+    "message": "Tentar de novo"
+  }
+}
