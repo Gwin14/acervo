@@ -230,8 +230,10 @@ struct WideShell: View {
     /// Sections trade places in a breath: the new one rises a few points while the old one fades.
     private var stack: some View {
         let router = app.router, shown = AnyHashable([AnyHashable(router.place), router.place == .catalogs ? AnyHashable(router.catalogQuery) : nil])
+        // Read here and not inside the stack: the section that leaves would follow the router too, and show the new one before its time.
+        let place = router.place ?? .scope(.all), query = router.catalogQuery
         return ZStack {
-            DeskStack(path: router.widePath, goBack: { router.pop() }) { PlaceView(place: router.place ?? .scope(.all)) }
+            DeskStack(path: router.widePath, goBack: { router.pop() }) { PlaceView(place: place, catalogQuery: query) }
                 .id(shown)
                 .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: reduceMotion ? 0 : 10)), removal: .opacity))
         }
@@ -243,14 +245,14 @@ struct WideShell: View {
     #else
     private var stack: some View {
         @Bindable var router = app.router
-        return RoutedStack(path: $router.widePath) { PlaceView(place: router.place ?? .scope(.all)) }
+        return RoutedStack(path: $router.widePath) { PlaceView(place: router.place ?? .scope(.all), catalogQuery: router.catalogQuery) }
     }
     #endif
 }
 
 private struct PlaceView: View {
     let place: Place
-    @Environment(AppModel.self) private var app
+    let catalogQuery: CatalogQuery
 
     var body: some View {
         switch place {
@@ -259,7 +261,7 @@ private struct PlaceView: View {
         case .feed(let id): FeedsView(feedID: id).id(id)
         case .collections: CollectionsView()
         case .search: SearchView().modifier(LibrarySearchField())
-        case .catalogs: CatalogView(query: app.router.catalogQuery).id(app.router.catalogQuery)
+        case .catalogs: CatalogView(query: catalogQuery).id(catalogQuery)
         }
     }
 }

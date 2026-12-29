@@ -18,6 +18,8 @@ struct LibraryView: View {
         .background(Ink.desk.ignoresSafeArea())
         .pageTitle(title)
         .largeTitle()
+        // The actions for the selection take the place of the tabs. With both, they end up behind them.
+        .hidesTabBar(app.router.isCompact && app.router.isSelecting)
         .modifier(AcceptsDrops())
         .confirmationDialog("Apagar tudo do Lixo?", isPresented: $confirmsEmptying, titleVisibility: .visible) {
             Button("Apagar para sempre", role: .destructive) { app.library.deleteForever(app.library.allItems(includingTrash: true).filter(\.isInTrash)); Haptic.warning.play() }
