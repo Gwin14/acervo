@@ -125,20 +125,33 @@ struct PaperColors {
     private init(_ g: Color, _ t: Color, _ s: Color, _ m: Color, _ c: ColorScheme?) { ground = g; text = t; soft = s; mark = m; scheme = c }
 }
 
+/// Moves on every frame of a scroll. Kept apart from the page so that only the reading line is drawn again, and not the text.
+@Observable private final class ReadingPlace {
+    var progress = 0.0
+    /// Counting the words of a long article takes longer than a frame, so it happens once.
+    @ObservationIgnored private var minutes: Int?
+
+    func minutes(of document: ReaderDocument) -> Int {
+        if let minutes { return minutes }
+        let count = document.readingMinutes
+        minutes = count
+        return count
+    }
+}
+
 struct ReaderView: View {
     let document: ReaderDocument
     let source: ArticleSource
     @Environment(AppModel.self) private var app
-    @State private var progress = 0.0
+    @State private var place = ReadingPlace()
     @State private var showsType = false
     @Environment(\.isCovered) private var isCovered
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var position = ScrollPosition(idType: Int.self)
     @State private var restored = false
-    @State private var lastSaved = 0.0
 
     var body: some View {
-        let prefs = app.preferences, paper = PaperColors(prefs.readerPaper), speaker = app.speaker
+        let prefs = app.preferences, paper = PaperColors(prefs.readerPaper), speaker = app.speaker, marks = marks
         ScrollView {
             LazyVStack(alignment: .leading, spacing: prefs.readingSize(typeSize) * 1.05) {
                 header(paper)
@@ -160,17 +173,16 @@ struct ReaderView: View {
         .onScrollGeometryChange(for: Double.self) { @Sendable g in
             let travel = g.contentSize.height - g.containerSize.height
             return travel > 40 ? min(1, max(0, (g.contentOffset.y + g.contentInsets.top) / travel)) : 1
-        } action: { _, v in
-            progress = v
-            if restored, abs(v - lastSaved) > 0.03 || v > 0.985 { save(v) }
-        }
+        } action: { _, v in place.progress = v }
+        // Writing to the library takes time, so it waits for the page to rest.
+        .onScrollPhaseChange { _, phase in if phase == .idle, restored { save(place.progress) } }
         .background(paper.ground.ignoresSafeArea())
         .foregroundStyle(paper.text)
         .preferredColorScheme(paper.scheme ?? app.preferences.appearance.scheme)
         .toolbar { if !isCovered { toolbar } }
         .inlineTitle()
         .pageTitle("")
-        .overlay(alignment: .bottom) { ReadingLine(progress: progress).ignoresSafeArea() }
+        .overlay(alignment: .bottom) { ReadingLine(place: place).ignoresSafeArea() }
         .safeAreaInset(edge: .bottom) { if speaker.isSpeaking { SpeechBar(document: document).transition(.move(edge: .bottom).combined(with: .opacity)) } }
         .animation(Motion.settle, value: speaker.isSpeaking)
         .onChange(of: speaker.block) { _, b in if let b { withAnimation(Motion.settle) { position.scrollTo(id: b, anchor: .center) } } }
@@ -184,13 +196,12 @@ struct ReaderView: View {
             try? await Task.sleep(for: .milliseconds(500))
             restored = true
         }
-        .onDisappear { app.speaker.stop(); if restored { save(progress) } }
+        .onDisappear { app.speaker.stop(); if restored { save(place.progress) } }
     }
 
     private var marks: Set<Int> { if case .item(let i) = source { Set(i.highlights.map(\.blockIndex)) } else { [] } }
 
     private func save(_ v: Double) {
-        lastSaved = v
         switch source {
         case .item(let i): app.library.setProgress(max(v, 0.01), on: i)
         case .entry(let e): e.progress = v
@@ -199,7 +210,7 @@ struct ReaderView: View {
 
     private func header(_ paper: PaperColors) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(document.title.nilIfBlank ?? source.title)
+            Text(title)
                 .font(.system(size: app.preferences.readingSize(typeSize) * 1.75, weight: .bold, design: app.preferences.readerFace.design))
                 .textSelection(.enabled)
                 .accessibilityAddTraits(.isHeader)
@@ -208,8 +219,14 @@ struct ReaderView: View {
         .padding(.bottom, 6)
     }
 
+    /// The name the person gave wins over the one in the page.
+    private var title: String {
+        if case .item(let i) = source, let given = i.title.nilIfBlank { return given }
+        return document.title.nilIfBlank ?? source.title
+    }
+
     private var byline: String {
-        [document.byline, document.siteName ?? source.url.map(URLNormalizer.displayHost), document.publishedAt?.formatted(date: .abbreviated, time: .omitted), String(localized: "\(document.readingMinutes) min de leitura")]
+        [document.byline, document.siteName ?? source.url.map(URLNormalizer.displayHost), document.publishedAt?.formatted(date: .abbreviated, time: .omitted), String(localized: "\(place.minutes(of: document)) min de leitura")]
             .compactMap { $0?.nilIfBlank }.joined(separator: "  ·  ")
     }
 
@@ -256,10 +273,10 @@ struct ReaderView: View {
     }
 }
 
-struct ReadingLine: View {
-    let progress: Double
+private struct ReadingLine: View {
+    let place: ReadingPlace
     var body: some View {
-        GeometryReader { g in Rectangle().fill(Ink.accent).frame(width: g.size.width * progress) }.frame(height: 3).accessibilityHidden(true)
+        GeometryReader { g in Rectangle().fill(Ink.accent).frame(width: g.size.width * place.progress) }.frame(height: 3).accessibilityHidden(true)
     }
 }
 
@@ -425,10 +442,13 @@ struct ReaderImage: View {
     let caption: String?
     let aspect: Double?
     let soft: Color
-    @State private var image: CGImage?
+    private static let pixels = 1600
+    @State private var loaded: CGImage?
     @State private var failed = false
 
     var body: some View {
+        // Back on screen, the picture takes its place at once and the text does not jump.
+        let image = loaded ?? RemoteImages.shared.cached(url, Self.pixels)
         if !failed {
             VStack(alignment: .leading, spacing: 8) {
                 Group {
@@ -442,8 +462,10 @@ struct ReaderImage: View {
                 if let caption = caption?.nilIfBlank { Text(caption).font(.footnote).foregroundStyle(soft) }
             }
             .task {
-                let found = await RemoteImages.shared.image(url, maxPixel: 1600)
-                withAnimation(Motion.quick) { image = found; failed = found == nil }
+                if let hit = RemoteImages.shared.cached(url, Self.pixels) { loaded = hit; return }
+                let found = await RemoteImages.shared.image(url, maxPixel: Self.pixels)
+                guard !Task.isCancelled else { return }
+                withAnimation(Motion.quick) { loaded = found; failed = found == nil }
             }
         }
     }

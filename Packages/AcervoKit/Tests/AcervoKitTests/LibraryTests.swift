@@ -51,6 +51,19 @@ struct LibraryTests {
         #expect(n.body == "arroz\nfeijão")
     }
 
+    @Test func renamingIsSavedAndFindable() throws {
+        let n = try #require(library.save(Capture.from(text: "Nome antigo\ntexto")))
+        n.needsUpload = false
+        let before = n.updatedAt
+        library.rename(n, to: "  Nome novo ")
+        #expect(n.title == "Nome novo")
+        #expect(n.updatedAt > before && n.needsUpload)
+        #expect(library.search("nome novo").count == 1)
+        let after = n.updatedAt
+        library.rename(n, to: "Nome novo")
+        #expect(n.updatedAt == after)
+    }
+
     @Test func searchFindsWithoutAccents() throws {
         library.save(Capture.from(text: "Receita de pão de queijo\npolvilho azedo"))
         library.save(Capture.from(text: "Outra coisa\nnada a ver"))

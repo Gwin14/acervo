@@ -352,6 +352,15 @@ public final class Library {
 
     // MARK: Edits
 
+    public func rename(_ item: Item, to title: String) {
+        let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard title != item.title else { return }
+        item.title = title
+        // The page may still be on its way, with a title of its own.
+        if working.contains(item.id) { keepsTitle.insert(item.id) }
+        commit(item)
+    }
+
     public func commit(_ item: Item) {
         item.touch()
         finish()

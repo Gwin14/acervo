@@ -74,6 +74,16 @@ struct ItemDetail: View {
         #endif
         .inlineTitle()
         .toolbar { if !isCovered { toolbar } }
+        #if os(iOS)
+        .scrollDismissesKeyboard(.interactively)
+        // In the longer texts Return breaks the line, so there has to be another way out.
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("OK") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }.fontWeight(.semibold)
+            }
+        }
+        #endif
         .onAppear { app.library.markOpened(item) }
     }
 
@@ -133,12 +143,7 @@ struct ItemDetail: View {
 
     private var heading: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TextField("Título", text: Binding { item.title } set: { item.title = $0 }, prompt: Text(item.displayTitle), axis: .vertical)
-                .textFieldStyle(.plain)
-                .font(.title.weight(.bold))
-                .onSubmit { app.library.commit(item) }
-                .submitLabel(.done)
-                .accessibilityAddTraits(.isHeader)
+            TitleField(item: item)
             if let s = item.subtitle.nilIfBlank ?? item.siteName.nilIfBlank { Text(s).font(.title3).foregroundStyle(Ink.quiet).textSelection(.enabled) }
             let facts = quickFacts
             if !facts.isEmpty {
@@ -197,6 +202,44 @@ struct ItemDetail: View {
     private var primarySymbol: String {
         if plays { return app.player.isPlaying(item.id) ? "pause.fill" : "play.fill" }
         return switch item.kind { case .video: "play.fill"; case .article: "book"; default: "arrow.up.forward" }
+    }
+}
+
+/// A title may wrap, but it is a single line of text: Return confirms it.
+struct TitleField: View {
+    let item: Item
+    @Environment(AppModel.self) private var app
+    @Environment(\.scenePhase) private var phase
+    @State private var draft: String?
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("Título", text: Binding { draft ?? item.title } set: { if $0 != draft ?? item.title { draft = $0 } }, prompt: Text(item.displayTitle), axis: .vertical)
+            .textFieldStyle(.plain)
+            .font(.title.weight(.bold))
+            .focused($focused)
+            .submitLabel(.done)
+            .onSubmit { focused = false }
+            .onChange(of: draft) { confirm($0, $1) }
+            .onChange(of: focused) { _, on in if !on { save() } }
+            .onChange(of: phase) { _, now in if now != .active { save() } }
+            .onDisappear(perform: save)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    /// On the iPhone a field that wraps gets a line break from Return, and never submits.
+    /// The break is let in and then taken out: refused at the binding, nothing would change and the field would keep it.
+    private func confirm(_ old: String?, _ new: String?) {
+        guard let new, new.contains(where: \.isNewline) else { return }
+        let isReturn = new.count == (old ?? item.title).count + 1 || new.last?.isNewline == true
+        draft = new.split(whereSeparator: \.isNewline).joined(separator: isReturn ? "" : " ")
+        if isReturn { focused = false }
+    }
+
+    private func save() {
+        guard let new = draft else { return }
+        draft = nil
+        app.library.rename(item, to: new.split(whereSeparator: \.isNewline).joined(separator: " "))
     }
 }
 

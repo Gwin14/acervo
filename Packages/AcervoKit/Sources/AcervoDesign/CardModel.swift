@@ -56,7 +56,7 @@ public struct CardModel: Identifiable, Hashable, Sendable {
     public static func cached(_ item: Item) -> CardModel {
         let cache = ModelCache.shared
         cache.watch(item.id)
-        if let hit = cache.models[item.id], hit.stamp == item.updatedAt { return hit.model }
+        if let hit = cache.models[item.id], hit.stamp == item.updatedAt, hit.model.title == item.displayTitle { return hit.model }
         let model = CardModel(item)
         cache.models[item.id] = (item.updatedAt, model)
         return model

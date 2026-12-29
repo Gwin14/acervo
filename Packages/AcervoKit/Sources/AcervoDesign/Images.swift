@@ -138,7 +138,7 @@ public final class RemoteImages {
 
     init() { cache.totalCostLimit = 90 * 1024 * 1024 }
 
-    func cached(_ url: URL, _ pixels: Int) -> CGImage? { cache.object(forKey: "\(pixels)\(url.absoluteString)" as NSString) }
+    public func cached(_ url: URL, _ pixels: Int) -> CGImage? { cache.object(forKey: "\(pixels)\(url.absoluteString)" as NSString) }
 
     public func image(_ url: URL, maxPixel: Int) async -> CGImage? {
         let key = "\(maxPixel)\(url.absoluteString)"
