@@ -71,6 +71,7 @@ struct LibraryCardView: View {
             Milestone(label: String(localized: "Cem"), isEarned: items.count >= 100, hint: String(localized: "Guarde 100 itens")),
             Milestone(label: String(localized: "Curioso"), isEarned: kinds >= 6, hint: String(localized: "Junte 6 tipos")),
             Milestone(label: String(localized: "Leitor"), isEarned: finished >= 5, hint: String(localized: "Termine 5 leituras")),
+            Milestone(label: "Pro", isEarned: app.pro.isActive, hint: String(localized: "Apoie com o Pro")),
             Milestone(label: String(localized: "Atento"), isEarned: marks >= 5, hint: String(localized: "Destaque 5 trechos")),
         ]
         return VStack(alignment: .leading, spacing: 16) {
@@ -118,12 +119,12 @@ struct ReaderCard: View {
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Ink.paper).resting(1.6))
     }
 
-    private var number: String { String(format: "Nº %06d", abs(Int(since.timeIntervalSince1970)) % 1_000_000) }
+    private var number: String { String(localized: "Nº \(String(format: "%06d", abs(Int(since.timeIntervalSince1970)) % 1_000_000))", comment: "Library card number") }
     private var favorite: String { Dictionary(grouping: kinds, by: \.self).max { $0.value.count < $1.value.count }?.key.pluralTitle ?? String(localized: "Ainda nada") }
 
     private func line(_ k: String, _ v: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(k).font(.footnote).foregroundStyle(Ink.printSoft).frame(width: 84, alignment: .leading)
+            Text(k).font(.footnote).foregroundStyle(Ink.printSoft).lineLimit(1).minimumScaleFactor(0.75).frame(width: 84, alignment: .leading)
             Text(v).font(.system(.body, design: .serif)).lineLimit(1)
             Spacer(minLength: 0)
         }

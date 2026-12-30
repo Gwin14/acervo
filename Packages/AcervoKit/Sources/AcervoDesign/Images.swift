@@ -148,6 +148,10 @@ public final class RemoteImages {
             let name = SHA256.hash(data: Data(url.absoluteString.utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
             let file = Self.folder.appending(path: name)
             if let data = try? Data(contentsOf: file), let image = CoverImage.downsample(data, maxPixel: maxPixel) { return image }
+            #if DEBUG && targetEnvironment(simulator)
+            // Pictures of the App Store library live on disk.
+            if url.isFileURL { return (try? Data(contentsOf: url)).flatMap { CoverImage.downsample($0, maxPixel: maxPixel) } }
+            #endif
             guard let data = await MetadataService.shared.image(at: url), let image = CoverImage.downsample(data, maxPixel: maxPixel) else { return nil }
             try? data.write(to: file, options: .atomic)
             return image

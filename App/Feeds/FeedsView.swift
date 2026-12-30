@@ -188,9 +188,23 @@ struct AddFeedView: View {
     @State private var searching = false
     @State private var message: String?
     @State private var followed: Set<URL> = []
+    @State private var wall: ProFeature?
+    /// What the person wanted to follow when the offer came up.
+    @State private var waiting: DiscoveredFeed?
     @FocusState private var focused: Bool
 
-    static let ideas: [(String, String)] = [("Manual do Usuário", "https://manualdousuario.net"), ("3Blue1Brown", "https://www.youtube.com/@3blue1brown"), ("The Verge", "https://www.theverge.com"), ("Daring Fireball", "https://daringfireball.net"), ("Kottke", "https://kottke.org"), ("Quanta Magazine", "https://www.quantamagazine.org")]
+    /// Good places to start in the person's language, then the ones anybody can enjoy.
+    static let ideas: [(String, String)] = {
+        let own: [(String, String)] = switch Samples.language {
+        case "pt": [("Manual do Usuário", "https://manualdousuario.net")]
+        case "es": [("Xataka", "https://www.xataka.com/feedburner.xml"), ("Microsiervos", "https://www.microsiervos.com")]
+        case "fr": [("Korben", "https://korben.info/feed"), ("Numerama", "https://www.numerama.com")]
+        case "de": [("heise online", "https://www.heise.de/rss/heise-atom.xml"), ("Netzpolitik", "https://netzpolitik.org")]
+        case "it": [("Punto Informatico", "https://www.punto-informatico.it/feed/"), ("HDblog", "https://www.hdblog.it")]
+        default: []
+        }
+        return Array((own + [("3Blue1Brown", "https://www.youtube.com/@3blue1brown"), ("The Verge", "https://www.theverge.com"), ("Daring Fireball", "https://daringfireball.net"), ("Kottke", "https://kottke.org"), ("Quanta Magazine", "https://www.quantamagazine.org")]).prefix(6))
+    }()
 
     var body: some View {
         NavigationStack {
@@ -222,6 +236,16 @@ struct AddFeedView: View {
         .frame(width: 460, height: 480)
         #endif
         .onAppear { focused = true }
+        .paywall($wall) { if let f = waiting { follow(f) } }
+    }
+
+    private func follow(_ f: DiscoveredFeed) {
+        let mine = app.library.feeds()
+        guard mine.contains(where: { $0.urlString == f.url.absoluteString }) || app.pro.access.allowsFeed(following: mine.count) else { waiting = f; focused = false; wall = .feeds; return }
+        waiting = nil
+        app.library.follow(f)
+        withAnimation(Motion.quick) { _ = followed.insert(f.url) }
+        Haptic.success.play()
     }
 
     private func row(_ f: DiscoveredFeed) -> some View {
@@ -233,7 +257,7 @@ struct AddFeedView: View {
                 Text(f.detail.nilIfBlank ?? f.kind.title).font(.subheadline).foregroundStyle(Ink.quiet).lineLimit(2)
             }
             Spacer(minLength: 0)
-            Button(isOn ? "Seguindo" : "Seguir") { app.library.follow(f); withAnimation(Motion.quick) { _ = followed.insert(f.url) }; Haptic.success.play() }
+            Button(isOn ? "Seguindo" : "Seguir") { follow(f) }
                 .buttonStyle(.bordered).buttonBorderShape(.capsule).disabled(isOn).fixedSize()
         }
         .padding(.vertical, 4)

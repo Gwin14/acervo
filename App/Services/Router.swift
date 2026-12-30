@@ -37,6 +37,7 @@ enum SheetKind: Identifiable, Hashable {
     case libraryCard
     case rediscover
     case nowPlaying
+    case paywall(ProFeature)
     var id: Self { self }
 }
 

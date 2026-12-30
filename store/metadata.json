@@ -1,0 +1,202 @@
+{
+ "en-US": {
+  "name": "Bookmark Manager - Acervo",
+  "subtitle": "Read Later & Link Organizer",
+  "keywords": "save,article,reader,rss,feed,web,clipper,saver,watchlist,media,tracker,mood,board,podcast,book,movie",
+  "promo": "Save links, articles, books, films, music and ideas on a shelf of your own. Free, with no limit on what you save, and synced through your iCloud.",
+  "description": "Acervo is a bookmark manager where everything you save looks like what it is. Records sit in their sleeves, books have spines, films come as tickets and articles open ready to read.\n\nSAVE FROM ANY APP\n• Tap Share and choose Acervo. The link is saved.\n• Acervo finds the title, the cover and the type for you.\n• Save photos, notes, quotes and code too.\n• Use the Safari extension, widgets and Shortcuts.\n\nREAD LATER, WITHOUT THE CLUTTER\n• Clean reader with fonts, themes and text size.\n• Highlight passages and keep your own notes.\n• Listen to any article read aloud.\n• Saved articles open offline.\n\nFOLLOW WHAT YOU LIKE\n• RSS reader for blogs, newsletters, YouTube channels and podcasts.\n• Paste a page address and Acervo finds the feed.\n\nFIND IT AGAIN\n• Search titles, full text, tags, notes and cover colors.\n• Search the words inside your images.\n• Rediscover things you saved a while ago.\n\nORGANIZE YOUR WAY\n• Collections for a trip, a renovation or a reading list.\n• Watchlist, wishlist and mood board in one place.\n• Browse catalogs of books, films, shows, games and music, and save in one tap.\n\nPRIVATE BY DESIGN\n• No account and no ads.\n• Your library stays on your device and in your own iCloud.\n• Summaries, tags and answers run on your device with Apple Intelligence, on supported devices.\n• Lock the library with Face ID.\n• Import your bookmarks, and export everything whenever you want.\n\nFREE FOREVER\nUnlimited saves, the reader, listening, search, iCloud sync, widgets, extensions, import and export. You also get 3 collections, 5 feeds and 5 questions a month.\n\nACERVO PRO\n• As many collections, feeds and questions as you like\n• Smart collections that fill themselves\n• Collections shared with other people. Whoever you invite pays nothing.\n• A special stamp on your library card\nIf you ever leave Pro, everything you made stays yours.\n\nAcervo Pro is available monthly, yearly or as a one-time purchase. The yearly plan starts with a free trial for new subscribers. Payment is charged to your Apple Account. Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel in your App Store account settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Monthly",
+    "Unlimited collections, feeds and questions"
+   ],
+   [
+    "Pro Yearly",
+    "Unlimited collections, feeds and questions"
+   ],
+   [
+    "Pro Lifetime",
+    "All of Acervo Pro, paid once"
+   ]
+  ]
+ },
+ "en-GB": {
+  "name": "Bookmark & RSS Reader - Acervo",
+  "subtitle": "Mood Board, Links & Watchlist",
+  "keywords": "reading,list,save,article,later,manager,organiser,wishlist,media,tracker,web,clipper,feed,book,film",
+  "promo": "Save links, articles, books, films, music and ideas on a shelf of your own. Free, with no limit on what you save, and synced through your iCloud.",
+  "description": "Acervo is a bookmark manager where everything you save looks like what it is. Records sit in their sleeves, books have spines, films come as tickets and articles open ready to read.\n\nSAVE FROM ANY APP\n• Tap Share and choose Acervo. The link is saved.\n• Acervo finds the title, the cover and the type for you.\n• Save photos, notes, quotes and code too.\n• Use the Safari extension, widgets and Shortcuts.\n\nREAD LATER, WITHOUT THE CLUTTER\n• Clean reader with fonts, themes and text size.\n• Highlight passages and keep your own notes.\n• Listen to any article read aloud.\n• Saved articles open offline.\n\nFOLLOW WHAT YOU LIKE\n• RSS reader for blogs, newsletters, YouTube channels and podcasts.\n• Paste a page address and Acervo finds the feed.\n\nFIND IT AGAIN\n• Search titles, full text, tags, notes and cover colours.\n• Search the words inside your images.\n• Rediscover things you saved a while ago.\n\nORGANISE YOUR WAY\n• Collections for a trip, a renovation or a reading list.\n• Watchlist, wishlist and mood board in one place.\n• Browse catalogues of books, films, shows, games and music, and save in one tap.\n\nPRIVATE BY DESIGN\n• No account and no ads.\n• Your library stays on your device and in your own iCloud.\n• Summaries, tags and answers run on your device with Apple Intelligence, on supported devices.\n• Lock the library with Face ID.\n• Import your bookmarks, and export everything whenever you want.\n\nFREE FOREVER\nUnlimited saves, the reader, listening, search, iCloud sync, widgets, extensions, import and export. You also get 3 collections, 5 feeds and 5 questions a month.\n\nACERVO PRO\n• As many collections, feeds and questions as you like\n• Smart collections that fill themselves\n• Collections shared with other people. Whoever you invite pays nothing.\n• A special stamp on your library card\nIf you ever leave Pro, everything you made stays yours.\n\nAcervo Pro is available monthly, yearly or as a one-time purchase. The yearly plan starts with a free trial for new subscribers. Payment is charged to your Apple Account. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your App Store account settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Monthly",
+    "Unlimited collections, feeds and questions"
+   ],
+   [
+    "Pro Yearly",
+    "Unlimited collections, feeds and questions"
+   ],
+   [
+    "Pro Lifetime",
+    "All of Acervo Pro, paid once"
+   ]
+  ]
+ },
+ "pt-BR": {
+  "name": "Bookmark e Links - Acervo",
+  "subtitle": "Minha Biblioteca e Ler Depois",
+  "keywords": "salvar,artigo,favorito,leitor,rss,lista,leitura,estante,livro,filme,desejo,podcast,feed,manager,nota",
+  "promo": "Guarde links, artigos, livros, filmes, música e ideias numa estante só sua. Grátis, sem limite do que guardar, e sincronizado pelo seu iCloud.",
+  "description": "O Acervo é um app de bookmark em que cada coisa guardada tem a cara do que ela é. Discos ficam na capa, livros têm lombada, filmes viram ingresso e artigos abrem prontos para ler.\n\nSALVE DE QUALQUER APP\n• Toque em Compartilhar e escolha Acervo. O link está guardado.\n• O Acervo descobre o título, a capa e o tipo.\n• Guarde também fotos, notas, citações e código.\n• Use a extensão do Safari, os widgets e os Atalhos.\n\nLEIA DEPOIS, SEM DISTRAÇÃO\n• Leitor limpo, com fontes, temas e tamanho de texto.\n• Destaque trechos e escreva suas notas.\n• Ouça qualquer artigo em voz alta.\n• Artigos guardados abrem sem internet.\n\nSIGA O QUE VOCÊ GOSTA\n• Leitor RSS para blogs, newsletters, canais do YouTube e podcasts.\n• Cole o endereço de uma página e o Acervo encontra o feed.\n\nENCONTRE DE NOVO\n• Busque por título, texto completo, tag, nota e cor da capa.\n• Busque até as palavras que estão dentro das imagens.\n• Redescubra o que você guardou há um tempo.\n\nORGANIZE DO SEU JEITO\n• Coleções para uma viagem, uma reforma ou uma lista de leitura.\n• Lista de filmes, lista de desejos e mural de ideias num só lugar.\n• Explore catálogos de livros, filmes, séries, jogos e música, e guarde com um toque.\n\nSUA BIBLIOTECA É SÓ SUA\n• Sem conta e sem anúncios.\n• Tudo fica no seu aparelho e no seu próprio iCloud.\n• Resumos, tags e respostas funcionam no aparelho com a Apple Intelligence, em aparelhos compatíveis.\n• Bloqueie a biblioteca com o Face ID.\n• Importe seus favoritos e exporte tudo quando quiser.\n\nGRÁTIS PARA SEMPRE\nItens sem limite, leitor, leitura em voz alta, busca, iCloud, widgets, extensões, importação e exportação. Você também tem 3 coleções, 5 feeds e 5 perguntas por mês.\n\nACERVO PRO\n• Quantas coleções, feeds e perguntas quiser\n• Coleções inteligentes, que se arrumam sozinhas\n• Coleções divididas com outras pessoas. Quem recebe o convite não paga nada.\n• Um carimbo especial na sua carteirinha\nSe um dia você sair do Pro, tudo o que criou continua seu.\n\nO Acervo Pro pode ser mensal, anual ou de compra única. O plano anual começa com um teste grátis para novos assinantes. O pagamento é cobrado na sua Conta Apple. As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período. Gerencie ou cancele nos ajustes da sua conta da App Store.\n\nTermos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de Privacidade: https://gwin14.github.io/acervo/pt/privacy.html",
+  "support": "https://gwin14.github.io/acervo/pt/support.html",
+  "privacy": "https://gwin14.github.io/acervo/pt/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Mensal",
+    "Coleções, feeds e perguntas sem limite"
+   ],
+   [
+    "Pro Anual",
+    "Coleções, feeds e perguntas sem limite"
+   ],
+   [
+    "Pro Vitalício",
+    "Todo o Acervo Pro, pago uma vez só"
+   ]
+  ]
+ },
+ "es-ES": {
+  "name": "Bookmark Organizador - Acervo",
+  "subtitle": "Mi Biblioteca y Leer Después",
+  "keywords": "enlace,link,guardar,artículo,lista,deseos,lectura,rss,noticias,lector,feed,favorito,libro,película",
+  "promo": "Guarda enlaces, artículos, libros, películas, música e ideas en una estantería tuya. Gratis, sin límite de lo que guardas y en tu iCloud.",
+  "description": "Acervo es una app de bookmarks donde cada cosa que guardas tiene el aspecto de lo que es. Los discos van en su funda, los libros tienen lomo, las películas son entradas de cine y los artículos se abren listos para leer.\n\nGUARDA DESDE CUALQUIER APP\n• Toca Compartir y elige Acervo. El enlace ya está guardado.\n• Acervo encuentra el título, la portada y el tipo.\n• Guarda también fotos, notas, citas y código.\n• Usa la extensión de Safari, los widgets y los Atajos.\n\nLEE DESPUÉS, SIN DISTRACCIONES\n• Lector limpio, con fuentes, temas y tamaño de texto.\n• Resalta fragmentos y escribe tus notas.\n• Escucha cualquier artículo en voz alta.\n• Los artículos guardados se abren sin internet.\n\nSIGUE LO QUE TE GUSTA\n• Lector RSS para blogs, newsletters, canales de YouTube y podcasts.\n• Pega la dirección de una página y Acervo encuentra el feed.\n\nVUELVE A ENCONTRARLO\n• Busca por título, texto completo, etiqueta, nota y color de portada.\n• Busca incluso las palabras que hay dentro de tus imágenes.\n• Redescubre lo que guardaste hace tiempo.\n\nORGANIZA A TU MANERA\n• Colecciones para un viaje, una reforma o una lista de lectura.\n• Películas por ver, lista de deseos y tablero de ideas en un solo lugar.\n• Explora catálogos de libros, películas, series, juegos y música, y guarda con un toque.\n\nTU BIBLIOTECA ES SOLO TUYA\n• Sin cuenta y sin anuncios.\n• Todo se queda en tu dispositivo y en tu propio iCloud.\n• Los resúmenes, las etiquetas y las respuestas funcionan en el dispositivo con Apple Intelligence, en dispositivos compatibles.\n• Bloquea la biblioteca con Face ID.\n• Importa tus favoritos y exporta todo cuando quieras.\n\nGRATIS PARA SIEMPRE\nElementos sin límite, lector, lectura en voz alta, búsqueda, iCloud, widgets, extensiones, importación y exportación. También tienes 3 colecciones, 5 feeds y 5 preguntas al mes.\n\nACERVO PRO\n• Todas las colecciones, feeds y preguntas que quieras\n• Colecciones inteligentes, que se ordenan solas\n• Colecciones compartidas con otras personas. Quien recibe la invitación no paga nada.\n• Un sello especial en tu carné de lector\nSi algún día dejas Pro, todo lo que creaste sigue siendo tuyo.\n\nAcervo Pro puede ser mensual, anual o de compra única. El plan anual empieza con una prueba gratis para nuevos suscriptores. El pago se carga a tu cuenta de Apple. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del período. Gestiona o cancela en los ajustes de tu cuenta de la App Store.\n\nTérminos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de privacidad: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Mensual",
+    "Colecciones, feeds y preguntas sin límite"
+   ],
+   [
+    "Pro Anual",
+    "Colecciones, feeds y preguntas sin límite"
+   ],
+   [
+    "Pro de por vida",
+    "Todo Acervo Pro con un solo pago"
+   ]
+  ]
+ },
+ "es-MX": {
+  "name": "Bookmark y Links - Acervo",
+  "subtitle": "Mi Biblioteca, Organizador",
+  "keywords": "guardar,enlace,leer,después,lista,deseos,lectura,artículo,lector,rss,feed,favorito,libro,película",
+  "promo": "Guarda enlaces, artículos, libros, películas, música e ideas en una estantería tuya. Gratis, sin límite de lo que guardas y en tu iCloud.",
+  "description": "Acervo es una app de bookmarks donde cada cosa que guardas tiene el aspecto de lo que es. Los discos van en su funda, los libros tienen lomo, las películas son boletos de cine y los artículos se abren listos para leer.\n\nGUARDA DESDE CUALQUIER APP\n• Toca Compartir y elige Acervo. El enlace ya está guardado.\n• Acervo encuentra el título, la portada y el tipo.\n• Guarda también fotos, notas, citas y código.\n• Usa la extensión de Safari, los widgets y los Atajos.\n\nLEE DESPUÉS, SIN DISTRACCIONES\n• Lector limpio, con fuentes, temas y tamaño de texto.\n• Resalta fragmentos y escribe tus notas.\n• Escucha cualquier artículo en voz alta.\n• Los artículos guardados se abren sin internet.\n\nSIGUE LO QUE TE GUSTA\n• Lector RSS para blogs, newsletters, canales de YouTube y podcasts.\n• Pega la dirección de una página y Acervo encuentra el feed.\n\nVUELVE A ENCONTRARLO\n• Busca por título, texto completo, etiqueta, nota y color de portada.\n• Busca incluso las palabras que hay dentro de tus imágenes.\n• Redescubre lo que guardaste hace tiempo.\n\nORGANIZA A TU MANERA\n• Colecciones para un viaje, una remodelación o una lista de lectura.\n• Películas por ver, lista de deseos y tablero de ideas en un solo lugar.\n• Explora catálogos de libros, películas, series, juegos y música, y guarda con un toque.\n\nTU BIBLIOTECA ES SOLO TUYA\n• Sin cuenta y sin anuncios.\n• Todo se queda en tu dispositivo y en tu propio iCloud.\n• Los resúmenes, las etiquetas y las respuestas funcionan en el dispositivo con Apple Intelligence, en dispositivos compatibles.\n• Bloquea la biblioteca con Face ID.\n• Importa tus favoritos y exporta todo cuando quieras.\n\nGRATIS PARA SIEMPRE\nElementos sin límite, lector, lectura en voz alta, búsqueda, iCloud, widgets, extensiones, importación y exportación. También tienes 3 colecciones, 5 feeds y 5 preguntas al mes.\n\nACERVO PRO\n• Todas las colecciones, feeds y preguntas que quieras\n• Colecciones inteligentes, que se ordenan solas\n• Colecciones compartidas con otras personas. Quien recibe la invitación no paga nada.\n• Un sello especial en tu credencial de lector\nSi algún día dejas Pro, todo lo que creaste sigue siendo tuyo.\n\nAcervo Pro puede ser mensual, anual o de compra única. El plan anual empieza con una prueba gratis para nuevos suscriptores. El pago se cobra a tu cuenta de Apple. Las suscripciones se renuevan automáticamente a menos que se cancelen al menos 24 horas antes del final del período. Administra o cancela en la configuración de tu cuenta de la App Store.\n\nTérminos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de privacidad: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Mensual",
+    "Colecciones, feeds y preguntas sin límite"
+   ],
+   [
+    "Pro Anual",
+    "Colecciones, feeds y preguntas sin límite"
+   ],
+   [
+    "Pro de por vida",
+    "Todo Acervo Pro con un solo pago"
+   ]
+  ]
+ },
+ "fr-FR": {
+  "name": "Marque page, Flux RSS - Acervo",
+  "subtitle": "Ma Bibliothèque de Lecture",
+  "keywords": "bookmark,lien,article,lire,tard,lecteur,liste,souhait,favori,sauvegarder,film,livre,série,podcast",
+  "promo": "Liens, articles, livres, films, musique et idées sur une étagère à vous. Gratuit, sans limite d’enregistrement, synchronisé par votre iCloud.",
+  "description": "Acervo est une app de marque-pages où chaque chose garde son allure. Les disques sont dans leur pochette, les livres ont un dos, les films deviennent des tickets et les articles s’ouvrent prêts à lire.\n\nENREGISTREZ DEPUIS N’IMPORTE QUELLE APP\n• Touchez Partager et choisissez Acervo. Le lien est enregistré.\n• Acervo trouve le titre, la couverture et le type.\n• Gardez aussi photos, notes, citations et code.\n• Utilisez l’extension Safari, les widgets et les Raccourcis.\n\nLISEZ PLUS TARD, SANS DISTRACTION\n• Lecteur épuré, avec polices, thèmes et taille du texte.\n• Surlignez des passages et ajoutez vos notes.\n• Écoutez n’importe quel article à voix haute.\n• Les articles enregistrés s’ouvrent hors ligne.\n\nSUIVEZ CE QUE VOUS AIMEZ\n• Lecteur de flux RSS pour blogs, newsletters, chaînes YouTube et podcasts.\n• Collez l’adresse d’une page, Acervo trouve son flux.\n\nRETROUVEZ TOUT\n• Cherchez par titre, texte intégral, tag, note et couleur de couverture.\n• Cherchez même les mots présents dans vos images.\n• Redécouvrez ce que vous avez enregistré il y a un moment.\n\nORGANISEZ À VOTRE FAÇON\n• Des collections pour un voyage, des travaux ou une liste de lecture.\n• Films à voir, liste d’envies et tableau d’inspiration au même endroit.\n• Parcourez des catalogues de livres, films, séries, jeux et musique, et enregistrez d’un geste.\n\nUNE BIBLIOTHÈQUE RIEN QU’À VOUS\n• Ni compte, ni publicité.\n• Tout reste sur votre appareil et dans votre propre iCloud.\n• Résumés, tags et réponses fonctionnent sur l’appareil avec Apple Intelligence, sur les appareils compatibles.\n• Verrouillez la bibliothèque avec Face ID.\n• Importez vos favoris et exportez tout quand vous voulez.\n\nGRATUIT POUR TOUJOURS\nEnregistrements illimités, lecteur, lecture à voix haute, recherche, iCloud, widgets, extensions, import et export. Vous avez aussi 3 collections, 5 flux et 5 questions par mois.\n\nACERVO PRO\n• Autant de collections, de flux et de questions que vous voulez\n• Des collections intelligentes qui se rangent seules\n• Des collections partagées. La personne invitée ne paie rien.\n• Un tampon spécial sur votre carte de lecteur\nSi vous quittez Pro un jour, tout ce que vous avez créé reste à vous.\n\nAcervo Pro existe en formule mensuelle, annuelle ou en achat unique. La formule annuelle commence par un essai gratuit pour les nouveaux abonnés. Le paiement est débité sur votre compte Apple. Les abonnements se renouvellent automatiquement sauf annulation au moins 24 heures avant la fin de la période. Gérez ou annulez dans les réglages de votre compte App Store.\n\nConditions d’utilisation: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolitique de confidentialité: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Mensuel",
+    "Collections, flux et questions illimités"
+   ],
+   [
+    "Pro Annuel",
+    "Collections, flux et questions illimités"
+   ],
+   [
+    "Pro à vie",
+    "Tout Acervo Pro, payé une seule fois"
+   ]
+  ]
+ },
+ "de-DE": {
+  "name": "RSS Reader & Bookmark - Acervo",
+  "subtitle": "Leseliste, Merkliste, Links",
+  "keywords": "wunschliste,watchlist,bibliothek,feed,manager,artikel,speichern,später,lesen,lesezeichen,buch,film",
+  "promo": "Sichere Links, Artikel, Bücher, Filme, Musik und Ideen in deinem eigenen Regal. Gratis, ohne Obergrenze und über dein iCloud synchronisiert.",
+  "description": "Acervo ist eine Bookmark-App, in der alles so aussieht, wie es ist. Platten stecken in der Hülle, Bücher haben einen Rücken, Filme werden zu Kinokarten und Artikel öffnen sich lesefertig.\n\nAUS JEDER APP SICHERN\n• Tippe auf Teilen und wähle Acervo. Der Link ist gesichert.\n• Acervo findet Titel, Cover und Typ.\n• Sichere auch Fotos, Notizen, Zitate und Code.\n• Nutze die Safari-Erweiterung, Widgets und Kurzbefehle.\n\nSPÄTER LESEN, OHNE ABLENKUNG\n• Klarer Reader mit Schriften, Designs und Textgröße.\n• Markiere Stellen und schreib eigene Notizen.\n• Lass dir jeden Artikel vorlesen.\n• Gesicherte Artikel öffnen sich offline.\n\nFOLGE, WAS DIR GEFÄLLT\n• RSS Reader für Blogs, Newsletter, YouTube-Kanäle und Podcasts.\n• Füge die Adresse einer Seite ein, Acervo findet den Feed.\n\nALLES WIEDERFINDEN\n• Suche nach Titel, Volltext, Tag, Notiz und Coverfarbe.\n• Suche sogar die Wörter in deinen Bildern.\n• Entdecke wieder, was du vor einer Weile gesichert hast.\n\nORDNE, WIE DU WILLST\n• Sammlungen für eine Reise, eine Renovierung oder eine Leseliste.\n• Watchlist, Wunschliste und Ideenwand an einem Ort.\n• Stöbere in Katalogen für Bücher, Filme, Serien, Spiele und Musik und sichere mit einem Tipp.\n\nDEINE BIBLIOTHEK GEHÖRT DIR\n• Kein Konto, keine Werbung.\n• Alles bleibt auf deinem Gerät und in deinem eigenen iCloud.\n• Zusammenfassungen, Tags und Antworten laufen mit Apple Intelligence auf dem Gerät, sofern es unterstützt wird.\n• Sperre die Bibliothek mit Face ID.\n• Importiere deine Lesezeichen und exportiere alles, wann du willst.\n\nFÜR IMMER GRATIS\nUnbegrenzt sichern, Reader, Vorlesen, Suche, iCloud, Widgets, Erweiterungen, Import und Export. Dazu 3 Sammlungen, 5 Feeds und 5 Fragen pro Monat.\n\nACERVO PRO\n• So viele Sammlungen, Feeds und Fragen, wie du willst\n• Intelligente Sammlungen, die sich selbst ordnen\n• Geteilte Sammlungen. Wer eingeladen wird, zahlt nichts.\n• Ein besonderer Stempel auf deinem Leseausweis\nWenn du Pro einmal verlässt, bleibt alles, was du erstellt hast, deins.\n\nAcervo Pro gibt es monatlich, jährlich oder als Einmalkauf. Das Jahresabo beginnt für neue Abonnenten mit einem kostenlosen Probezeitraum. Die Zahlung erfolgt über deinen Apple Account. Abos verlängern sich automatisch, wenn sie nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt werden. Verwalten und kündigen kannst du in den Einstellungen deines App Store-Accounts.\n\nNutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nDatenschutz: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Monatlich",
+    "Sammlungen, Feeds und Fragen ohne Limit"
+   ],
+   [
+    "Pro Jährlich",
+    "Sammlungen, Feeds und Fragen ohne Limit"
+   ],
+   [
+    "Pro für immer",
+    "Ganz Acervo Pro, einmal bezahlt"
+   ]
+  ]
+ },
+ "it": {
+  "name": "Feed RSS e Bookmark - Acervo",
+  "subtitle": "La Mia Libreria di Link",
+  "keywords": "salva,articolo,leggere,dopo,lettore,biblioteca,lista,desideri,segnalibri,preferiti,libro,film,serie",
+  "promo": "Salva link, articoli, libri, film, musica e idee su uno scaffale tutto tuo. Gratis, senza limiti a ciò che salvi, sincronizzato con iCloud.",
+  "description": "Acervo è un’app di bookmark in cui ogni cosa ha il suo aspetto. I dischi stanno nella copertina, i libri hanno il dorso, i film diventano biglietti e gli articoli si aprono pronti da leggere.\n\nSALVA DA QUALSIASI APP\n• Tocca Condividi e scegli Acervo. Il link è salvato.\n• Acervo trova il titolo, la copertina e il tipo.\n• Salva anche foto, note, citazioni e codice.\n• Usa l’estensione Safari, i widget e i Comandi Rapidi.\n\nLEGGI DOPO, SENZA DISTRAZIONI\n• Lettore pulito, con font, temi e dimensione del testo.\n• Evidenzia passaggi e scrivi le tue note.\n• Ascolta qualsiasi articolo ad alta voce.\n• Gli articoli salvati si aprono senza internet.\n\nSEGUI CIÒ CHE TI PIACE\n• Lettore di feed RSS per blog, newsletter, canali YouTube e podcast.\n• Incolla l’indirizzo di una pagina e Acervo trova il feed.\n\nRITROVA TUTTO\n• Cerca per titolo, testo completo, tag, nota e colore della copertina.\n• Cerca perfino le parole dentro le immagini.\n• Riscopri ciò che hai salvato tempo fa.\n\nORGANIZZA A MODO TUO\n• Raccolte per un viaggio, una ristrutturazione o una lista di lettura.\n• Film da vedere, lista dei desideri e bacheca di idee in un solo posto.\n• Esplora cataloghi di libri, film, serie, giochi e musica, e salva con un tocco.\n\nLA TUA LIBRERIA È SOLO TUA\n• Nessun account e nessuna pubblicità.\n• Tutto resta sul tuo dispositivo e nel tuo iCloud.\n• Riassunti, tag e risposte funzionano sul dispositivo con Apple Intelligence, sui dispositivi compatibili.\n• Blocca la libreria con Face ID.\n• Importa i tuoi preferiti ed esporta tutto quando vuoi.\n\nGRATIS PER SEMPRE\nElementi senza limiti, lettore, lettura ad alta voce, ricerca, iCloud, widget, estensioni, importazione ed esportazione. Hai anche 3 raccolte, 5 feed e 5 domande al mese.\n\nACERVO PRO\n• Tutte le raccolte, i feed e le domande che vuoi\n• Raccolte smart che si ordinano da sole\n• Raccolte condivise con altre persone. Chi riceve l’invito non paga nulla.\n• Un timbro speciale sulla tua tessera\nSe un giorno lasci Pro, tutto ciò che hai creato resta tuo.\n\nAcervo Pro può essere mensile, annuale o con acquisto unico. Il piano annuale inizia con una prova gratuita per i nuovi abbonati. Il pagamento viene addebitato sul tuo account Apple. Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo. Gestisci o annulla nelle impostazioni del tuo account App Store.\n\nCondizioni d’uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nInformativa sulla privacy: https://gwin14.github.io/acervo/en/privacy.html",
+  "support": "https://gwin14.github.io/acervo/en/support.html",
+  "privacy": "https://gwin14.github.io/acervo/en/privacy.html",
+  "marketing": "https://gwin14.github.io/acervo/",
+  "iap": [
+   "Acervo Pro",
+   [
+    "Pro Mensile",
+    "Raccolte, feed e domande senza limiti"
+   ],
+   [
+    "Pro Annuale",
+    "Raccolte, feed e domande senza limiti"
+   ],
+   [
+    "Pro a vita",
+    "Tutto Acervo Pro, pagato una volta"
+   ]
+  ]
+ }
+}

@@ -13,6 +13,8 @@ struct AskView: View {
     @State private var session: LanguageModelSession?
     @State private var isAnswering = false
     @FocusState private var focused: Bool
+    @State private var wall: ProFeature?
+    @State private var waiting: String?
 
     struct Turn: Identifiable { let id = UUID(); var question: String; var answer = ""; var sources: [UUID] = []; var failed = false }
 
@@ -45,13 +47,24 @@ struct AskView: View {
         #else
         .presentationDetents([.medium, .large])
         #endif
+        .paywall($wall) { if let q = waiting { ask(q) } }
         .task {
             if let item = itemID.flatMap(app.library.item) { session = Intelligence.conversation(about: ItemDigest(item, article: ArticleStore.load(item.id))); session?.prewarm() }
             if itemID == nil, let q = app.router.searchText.nilIfBlank, q.split(separator: " ").count > 2, Intelligence.isReady { ask(q) } else if Intelligence.isReady { focused = true }
         }
     }
 
+    /// Nil without a limit. Shown quietly, so the limit never comes as a surprise.
+    private var left: Int? { app.pro.access.questionsLeft(asked: app.preferences.questions.asked()) }
+
     private var field: some View {
+        VStack(spacing: 8) {
+            if let left { Text(left == 0 ? "Suas perguntas grátis voltam no mês que vem" : "\(left) perguntas grátis neste mês").font(.caption).foregroundStyle(Ink.quiet).contentTransition(.numericText()) }
+            composer
+        }
+    }
+
+    private var composer: some View {
         HStack(alignment: .bottom, spacing: 8) {
             TextField("Escreva sua pergunta", text: $question, axis: .vertical).textFieldStyle(.plain).lineLimit(1...5).focused($focused).onSubmit { ask(question) }.padding(.vertical, 12).padding(.leading, 18)
             Button { ask(question) } label: { Image(systemName: "arrow.up").font(.headline).foregroundStyle(.white).frame(width: 34, height: 34).background(Ink.accentFill, in: Circle()) }
@@ -79,6 +92,8 @@ struct AskView: View {
 
     private func ask(_ text: String) {
         guard let q = text.nilIfBlank, !isAnswering else { return }
+        guard app.pro.access.allowsQuestion(asked: app.preferences.questions.asked()) else { waiting = q; focused = false; wall = .ask; return }
+        waiting = nil
         question = ""
         isAnswering = true
         withAnimation(Motion.settle) { turns.append(Turn(question: q)) }
@@ -94,6 +109,8 @@ struct AskView: View {
                 } else if let session {
                     for try await part in session.streamResponse(to: q) { turns[i].answer = part.content }
                 }
+                // Only what was answered counts.
+                withAnimation(Motion.quick) { app.preferences.questions.add() }
             } catch {
                 turns[i].failed = true
                 turns[i].answer = String(localized: "Não consegui responder a esta. Tente com outras palavras.")

@@ -23,3 +23,10 @@ build/
 *.provisionprofile
 .env
 .env.*
+
+# Imagens finais da loja: grandes, já enviadas à App Store Connect e refeitas por compose.py
+store/screenshots/header/
+store/screenshots/search/
+store/screenshots/ipad/
+store/screenshots/iphone/
+store/screenshots/iphone-63/

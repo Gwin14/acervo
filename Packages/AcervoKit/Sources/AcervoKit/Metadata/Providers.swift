@@ -416,7 +416,7 @@ struct SteamProvider: MetadataProvider {
 
     func fetch(_ url: URL, http: HTTPClient) async throws -> LinkMetadata? {
         guard let id = url.path().firstMatch(of: /\/app\/(\d+)/)?.1 else { return nil }
-        let lang = Locale.preferredLanguages.first?.hasPrefix("pt") == true ? "brazilian" : "english"
+        let lang = CatalogLanguage.current.steam
         let cc = Locale.current.region?.identifier.lowercased() ?? "us"
         let json = try await http.jsonObject(from: URL(string: "https://store.steampowered.com/api/appdetails?appids=\(id)&l=\(lang)&cc=\(cc)")!)
         guard let entry = (json as? [String: Any])?[String(id)] as? [String: Any], let d = entry["data"] as? [String: Any] else { return nil }

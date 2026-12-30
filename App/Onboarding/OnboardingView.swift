@@ -9,12 +9,14 @@ final class Starters {
     var picks: [Pick]
     var chosen: [UUID] = []
 
+    /// Titles stay as published. Only the pieces that change with the language come from the catalog.
+    private static let isPortuguese = Samples.language == "pt"
     private static let seeds: [(ItemKind, String, String, String)] = [
-        (.music, "Clube da Esquina", "Milton Nascimento, Lô Borges", "https://music.apple.com/br/album/clube-da-esquina/1473446573"),
-        (.book, "O Hobbit", "J.R.R. Tolkien", "https://openlibrary.org/works/OL27482W/The_Hobbit"),
-        (.movie, "Cidade de Deus", "Fernando Meirelles", "https://letterboxd.com/film/city-of-god/"),
+        isPortuguese ? (.music, "Clube da Esquina", "Milton Nascimento, Lô Borges", "https://music.apple.com/br/album/clube-da-esquina/1473446573") : (.music, "Abbey Road", "The Beatles", "https://music.apple.com/us/album/abbey-road-remastered/1441164426"),
+        (.book, String(localized: "O Hobbit"), "J.R.R. Tolkien", "https://openlibrary.org/works/OL27482W/The_Hobbit"),
+        (.movie, String(localized: "Cidade de Deus"), "Fernando Meirelles", "https://letterboxd.com/film/city-of-god/"),
         (.video, "But what is a neural network?", "3Blue1Brown", "https://www.youtube.com/watch?v=aircAruvnKk"),
-        (.article, "Biblioteca de Alexandria", "Wikipédia", "https://pt.wikipedia.org/wiki/Biblioteca_de_Alexandria"),
+        (.article, String(localized: "Biblioteca de Alexandria"), String(localized: "Wikipédia"), Samples.alexandria),
         (.game, "Hades II", "Supergiant Games", "https://store.steampowered.com/app/1145350/Hades_II/"),
         (.code, "swift", "swiftlang", "https://github.com/swiftlang/swift"),
         (.podcast, "99% Invisible", "Roman Mars", "https://podcasts.apple.com/us/podcast/99-invisible/id394775318"),
@@ -182,19 +184,10 @@ private struct Heading: View {
 
 /// Objects drop onto the desk one after the other.
 private struct WelcomeStep: View {
-    private static let cards: [CardModel] = [
-        CardModel(id: id(1), kind: .article, title: "A cidade que guardava todos os livros do mundo", subtitle: "Revista", excerpt: "Navios que paravam no porto deixavam seus rolos para cópia.", palette: [HexColor("#E8E6DF")!]),
-        CardModel(id: id(2), kind: .movie, title: "Noite Americana", subtitle: "1973", palette: [HexColor("#24506B")!, HexColor("#E3C16F")!]),
-        CardModel(id: id(3), kind: .book, title: "Grande Sertão", subtitle: "Guimarães Rosa", palette: [HexColor("#A6452F")!, HexColor("#F0D9A8")!]),
-        CardModel(id: id(4), kind: .note, title: "", body: "Comprar tinta para a sala. Testar o verde antes."),
-        CardModel(id: id(5), kind: .music, title: "Samba Esquema Novo", subtitle: "Jorge Ben", palette: [HexColor("#D9932F")!, HexColor("#E9E3D0")!]),
-    ]
-    private static func id(_ n: Int) -> UUID { UUID(uuidString: "00000000-0000-0000-0000-00000000010\(n)")! }
-
     var body: some View {
         VStack(spacing: 20) {
             Tabletop { side, landed, stamped, i in
-                let card = Self.cards[i]
+                let card = Samples.cards[i]
                 ObjectView(card, width: side * [0.34, 0.28, 0.30, 0.30, 0.40][i], openness: card.kind == .music && landed ? 0.55 : 0, isPlaying: card.kind == .music && stamped)
             }
             Heading(title: "Guarde o que vale a pena", text: "Discos, livros, filmes, leituras e ideias em uma estante só sua. Cada coisa com a cara que ela tem.")
@@ -455,7 +448,7 @@ private struct CaptureStep: View {
             .glassEffect(.regular, in: .rect(cornerRadius: Radius.panel))
             .offset(y: phase == 1 ? 96 : 170).opacity(phase == 1 ? 1 : 0)
             if phase == 2 {
-                ObjectView(CardModel(id: UUID(uuidString: "00000000-0000-0000-0000-000000000103")!, kind: .book, title: "Grande Sertão", subtitle: "Guimarães Rosa", palette: [HexColor("#A6452F")!, HexColor("#F0D9A8")!]), width: 142)
+                ObjectView(Samples.book, width: 142)
                     .overlay { StampLanding(diameter: 96) }
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
             }

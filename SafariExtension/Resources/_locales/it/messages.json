@@ -1,0 +1,55 @@
+{
+  "name": {
+    "message": "Acervo"
+  },
+  "description": {
+    "message": "Salva pagine, link e immagini nella tua libreria."
+  },
+  "save": {
+    "message": "Salva in Acervo"
+  },
+  "save_link": {
+    "message": "Salva link in Acervo"
+  },
+  "save_image": {
+    "message": "Salva immagine in Acervo"
+  },
+  "save_page": {
+    "message": "Salva pagina in Acervo"
+  },
+  "saving": {
+    "message": "Salvataggio"
+  },
+  "saved": {
+    "message": "Salvato in $KIND$",
+    "placeholders": {
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Impossibile salvare ora"
+  },
+  "note": {
+    "message": "Aggiungi una nota"
+  },
+  "no_shelf": {
+    "message": "Nessuna raccolta"
+  },
+  "done": {
+    "message": "Fine"
+  },
+  "refused": {
+    "message": "Questa scheda non ha un indirizzo web"
+  },
+  "refused_why": {
+    "message": "Apri un sito e riprova."
+  },
+  "failed_why": {
+    "message": "Apri Acervo una volta e riprova."
+  },
+  "again": {
+    "message": "Riprova"
+  }
+}

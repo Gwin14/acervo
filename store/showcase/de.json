@@ -1,0 +1,437 @@
+{
+ "reader": "Lena Vogt",
+ "shelves": [
+  {
+   "name": "Wohnzimmer",
+   "symbol": "sofa"
+  },
+  {
+   "name": "Meer",
+   "symbol": "water.waves"
+  },
+  {
+   "name": "Winterlektüre",
+   "symbol": "books.vertical"
+  },
+  {
+   "name": "Weltraum",
+   "symbol": "moon.stars"
+  },
+  {
+   "name": "Soundtrack",
+   "symbol": "headphones",
+   "smart": {
+    "tags": [],
+    "text": "",
+    "host": "",
+    "onlyFavorites": false,
+    "onlyLater": false,
+    "kinds": [
+     "music",
+     "podcast"
+    ]
+   }
+  },
+  {
+   "name": "Gemälde",
+   "symbol": "photo.artframe"
+  }
+ ],
+ "items": [
+  {
+   "kind": "music",
+   "title": "La Mer",
+   "subtitle": "Claude Debussy",
+   "image": "wave",
+   "tags": [
+    "meer",
+    "klassiker"
+   ],
+   "hours": 1,
+   "favorite": true,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/la-mer",
+   "meta": {
+    "year": 1905,
+    "trackCount": 3
+   }
+  },
+  {
+   "kind": "article",
+   "title": "Die Stadt, die alle Bücher der Welt bewahrte",
+   "subtitle": "Marta Reis",
+   "site": "Der Lesesaal",
+   "excerpt": "Die Schriftrollen an Bord kamen zu den Schreibern, die sie Zeile für Zeile kopierten. Die Kopie ging zurück aufs Schiff. Das Original blieb oft im Regal.",
+   "image": "alexandria",
+   "tags": [
+    "geschichte"
+   ],
+   "hours": 3,
+   "shelves": [
+    2
+   ],
+   "url": "https://reading.example/alexandria",
+   "later": true,
+   "meta": {
+    "readingMinutes": 1
+   },
+   "summary": "Wie Alexandria die Bücher jedes Schiffs kopierte und der Katalog eines Dichters half, sie wiederzufinden.",
+   "article": [
+    [
+     "i",
+     "alexandria-wide",
+     "",
+     "1.787"
+    ],
+    [
+     "p",
+     "Jedes Schiff, das in Alexandria anlegte, wurde durchsucht. Nicht nach Gold oder Gewürzen, sondern nach Büchern."
+    ],
+    [
+     "p",
+     "Die Schriftrollen an Bord kamen zu den Schreibern, die sie Zeile für Zeile kopierten. Die Kopie ging zurück aufs Schiff. Das Original blieb oft im Regal."
+    ],
+    [
+     "h",
+     "Ein Regal für alles"
+    ],
+    [
+     "p",
+     "Die Bibliothek bewahrte Gedichte neben Landkarten auf, Rezepte neben Sternkarten. Wichtig war, alles wiederzufinden."
+    ],
+    [
+     "p",
+     "Der Dichter Kallimachos ist für die Antwort bekannt: ein Katalog, der die Sammlung Autor für Autor beschrieb."
+    ]
+   ],
+   "highlight": 4
+  },
+  {
+   "kind": "movie",
+   "title": "Metropolis",
+   "subtitle": "Fritz Lang",
+   "image": "metropolis",
+   "tags": [
+    "klassiker"
+   ],
+   "hours": 6,
+   "favorite": true,
+   "url": "https://film.example/metropolis",
+   "meta": {
+    "year": 1927,
+    "durationSeconds": 9180,
+    "director": "Fritz Lang"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Alice im Wunderland",
+   "subtitle": "Lewis Carroll",
+   "image": "alice",
+   "tags": [
+    "klassiker"
+   ],
+   "hours": 9,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/alice",
+   "meta": {
+    "year": 1865,
+    "pageCount": 192
+   }
+  },
+  {
+   "kind": "note",
+   "title": "Ideen fürs Wohnzimmer",
+   "body": "Die hintere Wand dunkelgrün streichen. Papierlampe statt der alten. Vorher das Regal messen.",
+   "tags": [
+    "zuhause"
+   ],
+   "hours": 12,
+   "shelves": [
+    0
+   ]
+  },
+  {
+   "kind": "video",
+   "title": "Unser Planet, von Apollo 17 aus",
+   "subtitle": "Orbit Archive",
+   "image": "earth",
+   "tags": [
+    "weltraum"
+   ],
+   "hours": 20,
+   "later": true,
+   "shelves": [
+    3
+   ],
+   "url": "https://video.example/earth",
+   "meta": {
+    "durationSeconds": 754
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Mandelblüte",
+   "subtitle": "Vincent van Gogh",
+   "image": "almond",
+   "tags": [
+    "kunst",
+    "zuhause"
+   ],
+   "hours": 26,
+   "shelves": [
+    0,
+    5
+   ],
+   "favorite": true
+  },
+  {
+   "kind": "game",
+   "title": "Roter Berg",
+   "image": "fuji",
+   "tags": [
+    "puzzle"
+   ],
+   "hours": 32,
+   "url": "https://games.example/red-mountain",
+   "meta": {
+    "platform": "Mac, iPhone",
+    "year": 2026
+   }
+  },
+  {
+   "kind": "product",
+   "title": "Bugholzstuhl",
+   "subtitle": "Vienna",
+   "image": "chair",
+   "tags": [
+    "zuhause"
+   ],
+   "hours": 40,
+   "shelves": [
+    0
+   ],
+   "url": "https://shop.example/chair",
+   "meta": {
+    "price": "229 €"
+   }
+  },
+  {
+   "kind": "podcast",
+   "title": "Stadt bei Nacht",
+   "subtitle": "Lichter am Fluss",
+   "image": "nocturne",
+   "hours": 50,
+   "url": "https://audio.example/night",
+   "meta": {
+    "durationSeconds": 2520
+   }
+  },
+  {
+   "kind": "code",
+   "title": "masonry.swift",
+   "body": "func masonry(_ items: [Item], columns: Int) -> [[Item]] {\n    var out = Array(repeating: [Item](), count: columns)\n    for (i, item) in items.enumerated() {\n        out[i % columns].append(item)\n    }\n    return out\n}",
+   "tags": [
+    "swift"
+   ],
+   "hours": 60,
+   "meta": {
+    "programmingLanguage": "Swift"
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Der Kuss",
+   "subtitle": "Gustav Klimt",
+   "image": "kiss",
+   "tags": [
+    "kunst"
+   ],
+   "hours": 70,
+   "shelves": [
+    5
+   ]
+  },
+  {
+   "kind": "social",
+   "title": "",
+   "subtitle": "Ana Duarte",
+   "body": "Für einen Regensonntag: ein alter Film, ein langer Text, eine Platte von Anfang bis Ende.",
+   "hours": 80,
+   "url": "https://social.example/ana/1",
+   "meta": {
+    "handle": "@anaduarte",
+    "network": "Social"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Frankenstein",
+   "subtitle": "Mary Shelley",
+   "image": "frankenstein",
+   "tags": [
+    "klassiker"
+   ],
+   "hours": 95,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/frankenstein",
+   "meta": {
+    "year": 1818,
+    "pageCount": 280
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Discomedusae",
+   "subtitle": "Ernst Haeckel",
+   "image": "jelly",
+   "tags": [
+    "meer",
+    "kunst"
+   ],
+   "hours": 110,
+   "shelves": [
+    1,
+    5
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "Zwölf Sekunden über dem Sand",
+   "site": "Feldnotizen",
+   "excerpt": "Der erste Flug war kürzer als die Spannweite vieler heutiger Flugzeuge.",
+   "image": "flight",
+   "tags": [
+    "geschichte"
+   ],
+   "hours": 130,
+   "url": "https://reading.example/flight",
+   "meta": {
+    "readingMinutes": 4
+   }
+  },
+  {
+   "kind": "music",
+   "title": "Clair de lune",
+   "subtitle": "Claude Debussy",
+   "image": "lilies",
+   "tags": [
+    "klassiker"
+   ],
+   "hours": 150,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/clair-de-lune",
+   "meta": {
+    "year": 1905
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Earthrise",
+   "subtitle": "NASA",
+   "image": "earthrise",
+   "tags": [
+    "weltraum"
+   ],
+   "hours": 170,
+   "shelves": [
+    3
+   ]
+  },
+  {
+   "kind": "image",
+   "title": "Komposition 8",
+   "subtitle": "Wassily Kandinsky",
+   "image": "composition",
+   "tags": [
+    "kunst"
+   ],
+   "hours": 190,
+   "shelves": [
+    5
+   ]
+  }
+ ],
+ "feeds": [
+  {
+   "title": "Der Lesesaal",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Eine Stunde vor einem einzigen Gemälde",
+     "author": "Marta Reis",
+     "excerpt": "Setz dich, wähle eine Ecke und warte. Das Bild verändert sich.",
+     "image": "lilies",
+     "hours": 1
+    },
+    {
+     "title": "Die Welle, die um die Welt ging",
+     "author": "Marta Reis",
+     "excerpt": "Ein billiger Druck wurde zu einem der bekanntesten Bilder überhaupt.",
+     "image": "wave",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "title": "Orbit Archive",
+   "kind": "videos",
+   "entries": [
+    {
+     "title": "Die Erde geht über dem Mond auf",
+     "image": "earthrise",
+     "hours": 3,
+     "seconds": 912,
+     "video": true
+    },
+    {
+     "title": "Ein Foto vom ganzen Planeten",
+     "image": "earth",
+     "hours": 27,
+     "seconds": 754,
+     "video": true
+    }
+   ]
+  },
+  {
+   "title": "Stadt bei Nacht",
+   "kind": "podcast",
+   "entries": [
+    {
+     "title": "Lichter am Fluss",
+     "image": "nocturne",
+     "hours": 5,
+     "seconds": 2520
+    }
+   ]
+  },
+  {
+   "title": "Feldnotizen",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Ein Stuhl aus wenigen Teilen",
+     "author": "Leo Hart",
+     "excerpt": "Dampf, Buche und eine Form, die geblieben ist.",
+     "image": "chair",
+     "hours": 11
+    },
+    {
+     "title": "Was Quallen einen Zeichner lehrten",
+     "author": "Leo Hart",
+     "image": "jelly",
+     "hours": 30,
+     "read": true
+    }
+   ]
+  }
+ ]
+}

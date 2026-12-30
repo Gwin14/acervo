@@ -1,0 +1,18 @@
+Acervo needs no account or sign-in. Everything works right after onboarding.
+
+HOW TO TEST
+Tap the add button and paste any link, or use Share > Acervo from Safari. Open an article to read it, change the text size or listen to it.
+
+ACERVO PRO (subscriptions and one-time purchase)
+Open Settings and tap Acervo Pro. The same screen appears when a free limit is reached: creating a 4th collection, following a 6th feed or asking a 6th question in a month. Restore Purchases, Terms and Privacy are at the bottom of that screen.
+Products: acervo_pro_yearly (7-day free trial), acervo_pro_monthly, acervo_pro_lifetime.
+Limits apply only to creating new things. Nothing the user already created is ever locked.
+
+ICLOUD
+Sync and shared collections use CloudKit and need an iCloud account on the device. Without one, the app works locally.
+
+APPLE INTELLIGENCE
+Summaries and questions use Apple's on-device Foundation Models. On devices without Apple Intelligence, the question screen says so and the rest of the app works normally.
+
+THIRD-PARTY CONTENT
+Users save links themselves. Titles, covers and feeds are loaded from the public pages and public APIs of each source, and every item links back to its source. The app does not host or redistribute content.

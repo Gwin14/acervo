@@ -1,5 +1,6 @@
 import AcervoDesign
 import AcervoKit
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -7,6 +8,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
     /// The opening plays once per launch, not for every window.
     private static var hasOpened = false
     @State private var isOpening = !RootView.hasOpened
@@ -56,6 +58,7 @@ struct RootView: View {
             endOpening()
             app.handle($0)
         }
+        .onChange(of: app.reviewAsks) { Task { try? await Task.sleep(for: .seconds(1.6)); if router.sheet == nil { requestReview() } } }
         .task(id: isBuilt) { if isBuilt { await app.launch() } }
         .onChange(of: phase) { old, new in
             if new == .active, old != .active { app.becameActive() }
@@ -80,9 +83,10 @@ struct SheetContent: View {
             switch kind {
             case .add(let text): AddView(initialText: text)
             case .catalog(let q): CatalogSheet(query: q)
-            case .editCollection(let id): CollectionEditor(id: id)
-            case .editSmart(let id): SmartEditor(id: id)
-            case .shareCollection(let id): ShareCollectionView(id: id)
+            // Creating may ask for Pro. Editing and leaving what already exists never does.
+            case .editCollection(let id): ProGate(feature: .collections) { id != nil || $0.pro.access.allowsCollection(owned: $0.library.ownedCollectionCount) } content: { CollectionEditor(id: id) }
+            case .editSmart(let id): ProGate(feature: .smart) { id != nil || $0.pro.access.allowsSmartCollection } content: { SmartEditor(id: id) }
+            case .shareCollection(let id): ProGate(feature: .sharing) { $0.pro.access.allowsSharing(isAlreadyShared: $0.library.collection(id)?.isShared == true) } content: { ShareCollectionView(id: id) }
             case .ask(let id): AskView(itemID: id)
             case .addFeed: AddFeedView()
             case .importer: ImportView()
@@ -90,6 +94,7 @@ struct SheetContent: View {
             case .libraryCard: LibraryCardView()
             case .rediscover: RediscoverView()
             case .nowPlaying: NowPlayingView()
+            case .paywall(let f): PaywallView(feature: f)
             }
         }
         .environment(app)

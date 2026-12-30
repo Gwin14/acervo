@@ -24,7 +24,7 @@ public struct DateStamp: View {
             Circle().strokeBorder(lineWidth: d * 0.014).padding(d * 0.225)
             CircularText(text: "Acervo", radius: d * 0.385, size: d * 0.115)
             CircularText(text: label, radius: d * 0.385, size: d * 0.095, isBottom: true)
-            Text(date.formatted(.dateTime.day(.twoDigits).month(.abbreviated).year(.twoDigits)).replacingOccurrences(of: ".", with: "").replacingOccurrences(of: " de ", with: " ").uppercased())
+            Text(date.formatted(.dateTime.day(.twoDigits).month(.abbreviated).year(.twoDigits)).replacing(/[.,]/, with: "").replacingOccurrences(of: " de ", with: " ").uppercased())
                 .font(.system(size: d * 0.165, weight: .heavy).monospacedDigit())
                 .tracking(-0.2)
                 .lineLimit(1)

@@ -105,16 +105,35 @@ public struct CatalogEntry: Identifiable, Hashable, Sendable {
     }
 }
 
+/// Where a language keeps its films, games and series. English is the fallback of all of them.
+struct CatalogLanguage: Sendable {
+    let code, steam: String
+    var film = "Infobox film", game = "Infobox video game", series = ""
+
+    static let english = CatalogLanguage(code: "en", steam: "english")
+    static let all: [CatalogLanguage] = [
+        .init(code: "pt", steam: "brazilian", film: "Info/Filme", game: "Info/Jogo eletrônico", series: "Info/Televisão"),
+        .init(code: "es", steam: "spanish", film: "Ficha de película", game: "Ficha de videojuego", series: "Ficha de serie de televisión"),
+        .init(code: "fr", steam: "french", film: "Infobox Cinéma (film)", game: "Infobox Jeu vidéo", series: "Infobox Série télévisée"),
+        .init(code: "de", steam: "german", film: "Infobox Film", game: "Infobox Computer- und Videospiel", series: "Infobox Fernsehsendung"),
+        .init(code: "it", steam: "italian", film: "Film", game: "Videogioco", series: "FictionTV"),
+        english,
+    ]
+    static func of(_ code: String?) -> CatalogLanguage { all.first { $0.code == code?.prefix(2).lowercased() } ?? english }
+    static var current: CatalogLanguage { of(Locale.preferredLanguages.first) }
+    var isEnglish: Bool { code == "en" }
+}
+
 public struct CatalogSearch: Sendable {
     public static let shared = CatalogSearch()
     let http: HTTPClient
     let region: String
-    let speaksPortuguese: Bool
+    let language: CatalogLanguage
 
-    public init(http: HTTPClient = .shared, region: String? = nil, portuguese: Bool? = nil) {
+    public init(http: HTTPClient = .shared, region: String? = nil, language: String? = nil) {
         self.http = http
         self.region = (region ?? Locale.current.region?.identifier ?? "US").uppercased()
-        speaksPortuguese = portuguese ?? (Locale.preferredLanguages.first?.hasPrefix("pt") == true)
+        self.language = language.map(CatalogLanguage.of) ?? .current
     }
 
     // MARK: Search
@@ -127,16 +146,16 @@ public struct CatalogSearch: Sendable {
         case .books: return try await apple(term, "ebook", .books)
         case .podcasts: return try await apple(term, "podcast", .podcasts)
         case .movies:
-            return try await merged(term, [{ try await encyclopedia(term, .movies, "Info/Filme", "Infobox film") }])
+            return try await merged(term, [{ try await encyclopedia(term, .movies) }])
         case .series:
-            async let local = speaksPortuguese ? (try? await wiki(term, .series, "pt", "Info/Televisão")) ?? [] : []
+            async let local = language.isEnglish ? [] : (try? await wiki(term, .series, language.code, language.series)) ?? []
             let found = Self.shows(try await data(Self.query("https://api.tvmaze.com/search/shows", ["q": term])))
             let known = await local
             return Self.rank([found.map { Self.translated($0, by: known) }], for: term)
         case .games:
-            let steam = Self.query("https://store.steampowered.com/api/storesearch/", ["term": term, "l": speaksPortuguese ? "brazilian" : "english", "cc": region])
-            return try await merged(term, [{ Self.steamResults(try await data(steam)) }, { try await encyclopedia(term, .games, "Info/Jogo eletrônico", "Infobox video game") }])
-        case .articles: return try await wiki(term, .articles, speaksPortuguese ? "pt" : "en", nil)
+            let steam = Self.query("https://store.steampowered.com/api/storesearch/", ["term": term, "l": language.steam, "cc": region])
+            return try await merged(term, [{ Self.steamResults(try await data(steam)) }, { try await encyclopedia(term, .games) }])
+        case .articles: return try await wiki(term, .articles, language.code, nil)
         case .code: return Self.repositories(try await data(Self.query("https://api.github.com/search/repositories", ["q": term, "per_page": "24"])))
         }
     }
@@ -153,11 +172,11 @@ public struct CatalogSearch: Sendable {
         case .movies: return Self.storeFeed(try await local { "https://itunes.apple.com/\($0)/rss/topmovies/limit=24/json" }, .movies)
         case .series:
             return Array(Self.shows(try await data(URL(string: "https://api.tvmaze.com/shows?page=0")!)).sorted { ($0.found.meta.rating ?? 0) > ($1.found.meta.rating ?? 0) }.prefix(24))
-        case .games: return Self.steamSellers(try await data(URL(string: "https://store.steampowered.com/api/featuredcategories?cc=\(cc)&l=\(speaksPortuguese ? "brazilian" : "english")")!))
+        case .games: return Self.steamSellers(try await data(URL(string: "https://store.steampowered.com/api/featuredcategories?cc=\(cc)&l=\(language.steam)")!))
         case .articles:
             // Today's list is only ready in the evening, the one from two days ago always is.
             let day = Date.now.addingTimeInterval(-2 * 86_400).formatted(.verbatim("\(year: .defaultDigits)/\(month: .twoDigits)/\(day: .twoDigits)", locale: .init(identifier: "en_US_POSIX"), timeZone: .gmt, calendar: .init(identifier: .gregorian)))
-            return Self.mostRead(try await data(URL(string: "https://\(speaksPortuguese ? "pt" : "en").wikipedia.org/api/rest_v1/feed/featured/\(day)")!))
+            return Self.mostRead(try await data(URL(string: "https://\(language.code).wikipedia.org/api/rest_v1/feed/featured/\(day)")!))
         case .code:
             let since = Date.now.addingTimeInterval(-365 * 86_400).formatted(.iso8601.year().month().day())
             return Self.repositories(try await data(Self.query("https://api.github.com/search/repositories", ["q": "created:>\(since)", "sort": "stars", "order": "desc", "per_page": "24"])))
@@ -184,14 +203,14 @@ public struct CatalogSearch: Sendable {
         let q = Self.query("https://\(lang).wikipedia.org/w/api.php", Self.wikiFields.merging(["titles": slug, "redirects": "1"]) { $1 })
         guard let page = Self.wikiPages(try await data(q)).first else { return nil }
         let entry = page.entry(kind == .game ? .games : .movies, in: region)
-        var out = (speaksPortuguese && kind == .movie ? await named([entry]).first ?? entry : entry).found
+        var out = (!language.isEnglish && kind == .movie ? await named([entry]).first ?? entry : entry).found
         if let id = page.pageprops?.wikibase_item { await fill(&out, wikidata: id, lang: String(lang)) }
         return out
     }
 
     private func showDetails(_ id: String) async throws -> LinkMetadata? {
         guard let show = Self.show(try await data(URL(string: "https://api.tvmaze.com/shows/\(id)?embed=cast")!)) else { return nil }
-        guard speaksPortuguese, let known = try? await wiki(show.title, .series, "pt", "Info/Televisão") else { return show.found }
+        guard !language.isEnglish, let known = try? await wiki(show.title, .series, language.code, language.series) else { return show.found }
         return Self.translated(show, by: known).found
     }
 
@@ -213,7 +232,7 @@ public struct CatalogSearch: Sendable {
     private func named(_ films: [CatalogEntry], asked: String = "") async -> [CatalogEntry] {
         struct Root: Decodable { var entities: [String: E]; struct E: Decodable { var labels: [String: L]?; var aliases: [String: [L]]? }; struct L: Decodable { var value: String } }
         let missing = films.filter { $0.names.count < 2 }.compactMap(\.fact)
-        let lang = region == "PT" ? "pt" : "pt-br"
+        let lang = language.code == "pt" && region != "PT" ? "pt-br" : language.code
         guard !missing.isEmpty, let d = try? await data(Self.query("https://www.wikidata.org/w/api.php", ["action": "wbgetentities", "ids": missing.joined(separator: "|"), "props": "labels|aliases", "languages": lang, "format": "json"])),
               let names = try? JSONDecoder().decode(Root.self, from: d).entities else { return films }
         return films.map { f in
@@ -283,9 +302,10 @@ public struct CatalogSearch: Sendable {
     }
 
     /// The person's own language first. English only fills in when that one knows too little.
-    private func encyclopedia(_ term: String, _ c: Catalog, _ pt: String, _ en: String) async throws -> [CatalogEntry] {
-        guard speaksPortuguese else { return try await wiki(term, c, "en", en) }
-        let own = try await wiki(term, c, "pt", pt), known = own.count { Self.score($0, for: term) >= 10 }
+    private func encyclopedia(_ term: String, _ c: Catalog) async throws -> [CatalogEntry] {
+        let en = c == .games ? CatalogLanguage.english.game : CatalogLanguage.english.film
+        guard !language.isEnglish else { return try await wiki(term, c, "en", en) }
+        let own = try await wiki(term, c, language.code, c == .games ? language.game : language.film), known = own.count { Self.score($0, for: term) >= 10 }
         async let more = known < 3 ? (try? await wiki(term, c, "en", en)) ?? [] : []
         async let here = c == .movies ? await named(own, asked: term) : own
         return await here + more

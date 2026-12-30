@@ -99,6 +99,7 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                ProSettings()
                 Section {
                     NavigationLink { page("iCloud") { SyncSettings() } } label: { Label("iCloud", systemImage: "icloud") }
                     NavigationLink { page("Aparência e leitura") { AppearanceSettings() } } label: { Label("Aparência e leitura", systemImage: "textformat") }
@@ -107,6 +108,7 @@ struct SettingsSheet: View {
                 }
                 PrivacySettings()
                 StorageSettings()
+                AboutSettings()
                 Section {
                     Button("Ver a apresentação de novo") { dismiss(); withAnimation(Motion.settle) { app.preferences.hasOnboarded = false } }
                     LabeledContent("Versão", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
@@ -133,12 +135,14 @@ struct MacSettings: View {
         TabView {
             Tab("Geral", systemImage: "gearshape") {
                 Form {
+                    ProSettings()
                     Section {
                         Toggle("Mostrar na barra de menus", isOn: $p.showsMenuBar)
                         Toggle("Atalho global", isOn: $p.usesHotKey)
                     } footer: { Text("Control Option A abre o painel de guardar de qualquer app. Você também pode arrastar links até o ícone.") }
                     PrivacySettings()
                     Section { Button("Ver a apresentação de novo") { withAnimation(Motion.settle) { p.hasOnboarded = false }; MainWindow.show() } }
+                    AboutSettings()
                 }
                 .formStyle(.grouped)
             }

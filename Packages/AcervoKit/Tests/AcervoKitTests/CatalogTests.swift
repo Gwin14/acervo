@@ -72,7 +72,7 @@ struct CatalogLive {
     @Test(arguments: [(Catalog.music, "clube da esquina"), (.books, "cabeça do santo"), (.podcasts, "não inviabilize"), (.code, "swift markdown")])
     func search(_ c: Catalog, _ q: String) async throws {
         let t = Date.now
-        let r = try await CatalogSearch(region: "BR", portuguese: true).search(q, in: c)
+        let r = try await CatalogSearch(region: "BR", language: "pt").search(q, in: c)
         print("LIVE \(c.rawValue) “\(q)” \(r.count) in \(String(format: "%.2f", Date.now.timeIntervalSince(t)))s: " + r.prefix(5).map { "\($0.title) [\($0.found.subtitle ?? "-"), \($0.detail ?? "-"), \($0.previews.count)]" }.joined(separator: "; "))
         #expect(!r.isEmpty)
     }
@@ -80,19 +80,19 @@ struct CatalogLive {
     /// One at a time: Wikipedia counts how fast questions arrive.
     @Test func wikipedia() async throws {
         for (c, q) in [(Catalog.movies, "o poderoso chefão"), (.movies, "star wars"), (.series, "ruptura"), (.games, "zelda"), (.games, "hollow knight")] {
-            let r = try await CatalogSearch(region: "BR", portuguese: true).search(q, in: c)
+            let r = try await CatalogSearch(region: "BR", language: "pt").search(q, in: c)
             print("WIKI \(c.rawValue) “\(q)” \(r.count): " + r.prefix(6).map { "\($0.title) [\($0.found.subtitle ?? "-"), \($0.detail ?? "-"), \($0.previews.count)]" }.joined(separator: "; "))
             try await Task.sleep(for: .seconds(1.5))
         }
         for (u, k) in [("https://pt.wikipedia.org/wiki/Cidade_de_Deus_(filme)", ItemKind.movie), ("https://pt.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild", .game), ("https://www.tvmaze.com/shows/44933/severance", .movie)] {
-            let d = try #require(await CatalogSearch(region: "BR", portuguese: true).details(of: URL(string: u)!, kind: k))
+            let d = try #require(await CatalogSearch(region: "BR", language: "pt").details(of: URL(string: u)!, kind: k))
             print("WIKI DETAILS \(d.title ?? "-") | \(d.subtitle ?? "-") | \(d.meta.year ?? 0) | \(d.meta.runtimeText ?? "-") | \(d.meta.director ?? "-") | \(d.meta.cast ?? []) | \(d.meta.platform ?? "-") | \(d.excerpt?.prefix(70) ?? "-")")
             try await Task.sleep(for: .seconds(1.5))
         }
     }
 
     @Test(arguments: Catalog.allCases) func chart(_ c: Catalog) async throws {
-        let r = try await CatalogSearch(region: "BR", portuguese: true).chart(c)
+        let r = try await CatalogSearch(region: "BR", language: "pt").chart(c)
         print("CHART \(c.rawValue) \(r.count): " + r.prefix(4).map { "\($0.title) [\($0.found.subtitle ?? "-"), \($0.previews.first?.absoluteString.suffix(40) ?? "-")]" }.joined(separator: "; "))
         #expect(r.count > 5)
     }

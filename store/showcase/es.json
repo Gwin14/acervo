@@ -1,0 +1,437 @@
+{
+ "reader": "Clara Vidal",
+ "shelves": [
+  {
+   "name": "Sala nueva",
+   "symbol": "sofa"
+  },
+  {
+   "name": "Mar",
+   "symbol": "water.waves"
+  },
+  {
+   "name": "Leer este invierno",
+   "symbol": "books.vertical"
+  },
+  {
+   "name": "Espacio",
+   "symbol": "moon.stars"
+  },
+  {
+   "name": "Banda sonora",
+   "symbol": "headphones",
+   "smart": {
+    "tags": [],
+    "text": "",
+    "host": "",
+    "onlyFavorites": false,
+    "onlyLater": false,
+    "kinds": [
+     "music",
+     "podcast"
+    ]
+   }
+  },
+  {
+   "name": "Pinturas",
+   "symbol": "photo.artframe"
+  }
+ ],
+ "items": [
+  {
+   "kind": "music",
+   "title": "La Mer",
+   "subtitle": "Claude Debussy",
+   "image": "wave",
+   "tags": [
+    "mar",
+    "clásico"
+   ],
+   "hours": 1,
+   "favorite": true,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/la-mer",
+   "meta": {
+    "year": 1905,
+    "trackCount": 3
+   }
+  },
+  {
+   "kind": "article",
+   "title": "La ciudad que guardaba todos los libros del mundo",
+   "subtitle": "Marta Reis",
+   "site": "Sala de Lectura",
+   "excerpt": "Los rollos hallados a bordo iban a los escribas, que los copiaban línea por línea. La copia volvía al barco. El original solía quedarse en la estantería.",
+   "image": "alexandria",
+   "tags": [
+    "historia"
+   ],
+   "hours": 3,
+   "shelves": [
+    2
+   ],
+   "url": "https://reading.example/alexandria",
+   "later": true,
+   "meta": {
+    "readingMinutes": 1
+   },
+   "summary": "Cómo Alejandría copiaba los libros de cada barco, y cómo el catálogo de un poeta ayudaba a encontrarlos.",
+   "article": [
+    [
+     "i",
+     "alexandria-wide",
+     "",
+     "1.787"
+    ],
+    [
+     "p",
+     "Todo barco que atracaba en Alejandría era registrado. Nadie buscaba oro ni especias, sino libros."
+    ],
+    [
+     "p",
+     "Los rollos hallados a bordo iban a los escribas, que los copiaban línea por línea. La copia volvía al barco. El original solía quedarse en la estantería."
+    ],
+    [
+     "h",
+     "Una estantería para todo"
+    ],
+    [
+     "p",
+     "La biblioteca guardaba poemas junto a mapas, recetas junto a cartas del cielo. Lo importante era volver a encontrar cada cosa."
+    ],
+    [
+     "p",
+     "Al poeta Calímaco se le recuerda por la respuesta: un catálogo que describía la colección, autor por autor."
+    ]
+   ],
+   "highlight": 4
+  },
+  {
+   "kind": "movie",
+   "title": "Metropolis",
+   "subtitle": "Fritz Lang",
+   "image": "metropolis",
+   "tags": [
+    "clásico"
+   ],
+   "hours": 6,
+   "favorite": true,
+   "url": "https://film.example/metropolis",
+   "meta": {
+    "year": 1927,
+    "durationSeconds": 9180,
+    "director": "Fritz Lang"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Alicia en el país de las maravillas",
+   "subtitle": "Lewis Carroll",
+   "image": "alice",
+   "tags": [
+    "clásico"
+   ],
+   "hours": 9,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/alice",
+   "meta": {
+    "year": 1865,
+    "pageCount": 192
+   }
+  },
+  {
+   "kind": "note",
+   "title": "Ideas para la sala",
+   "body": "Pintar la pared del fondo de verde oscuro. Cambiar la lámpara por una de papel. Medir antes la estantería.",
+   "tags": [
+    "casa"
+   ],
+   "hours": 12,
+   "shelves": [
+    0
+   ]
+  },
+  {
+   "kind": "video",
+   "title": "Nuestro planeta desde el Apolo 17",
+   "subtitle": "Orbit Archive",
+   "image": "earth",
+   "tags": [
+    "espacio"
+   ],
+   "hours": 20,
+   "later": true,
+   "shelves": [
+    3
+   ],
+   "url": "https://video.example/earth",
+   "meta": {
+    "durationSeconds": 754
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Almendro en flor",
+   "subtitle": "Vincent van Gogh",
+   "image": "almond",
+   "tags": [
+    "arte",
+    "casa"
+   ],
+   "hours": 26,
+   "shelves": [
+    0,
+    5
+   ],
+   "favorite": true
+  },
+  {
+   "kind": "game",
+   "title": "Montaña Roja",
+   "image": "fuji",
+   "tags": [
+    "puzle"
+   ],
+   "hours": 32,
+   "url": "https://games.example/red-mountain",
+   "meta": {
+    "platform": "Mac, iPhone",
+    "year": 2026
+   }
+  },
+  {
+   "kind": "product",
+   "title": "Silla de madera curvada",
+   "subtitle": "Vienna",
+   "image": "chair",
+   "tags": [
+    "casa"
+   ],
+   "hours": 40,
+   "shelves": [
+    0
+   ],
+   "url": "https://shop.example/chair",
+   "meta": {
+    "price": "229 €"
+   }
+  },
+  {
+   "kind": "podcast",
+   "title": "Ciudad de noche",
+   "subtitle": "Luces en el río",
+   "image": "nocturne",
+   "hours": 50,
+   "url": "https://audio.example/night",
+   "meta": {
+    "durationSeconds": 2520
+   }
+  },
+  {
+   "kind": "code",
+   "title": "masonry.swift",
+   "body": "func masonry(_ items: [Item], columns: Int) -> [[Item]] {\n    var out = Array(repeating: [Item](), count: columns)\n    for (i, item) in items.enumerated() {\n        out[i % columns].append(item)\n    }\n    return out\n}",
+   "tags": [
+    "swift"
+   ],
+   "hours": 60,
+   "meta": {
+    "programmingLanguage": "Swift"
+   }
+  },
+  {
+   "kind": "image",
+   "title": "El beso",
+   "subtitle": "Gustav Klimt",
+   "image": "kiss",
+   "tags": [
+    "arte"
+   ],
+   "hours": 70,
+   "shelves": [
+    5
+   ]
+  },
+  {
+   "kind": "social",
+   "title": "",
+   "subtitle": "Ana Duarte",
+   "body": "Guardado para un domingo de lluvia: una película antigua, una lectura larga, un disco entero.",
+   "hours": 80,
+   "url": "https://social.example/ana/1",
+   "meta": {
+    "handle": "@anaduarte",
+    "network": "Social"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Frankenstein",
+   "subtitle": "Mary Shelley",
+   "image": "frankenstein",
+   "tags": [
+    "clásico"
+   ],
+   "hours": 95,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/frankenstein",
+   "meta": {
+    "year": 1818,
+    "pageCount": 280
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Discomedusae",
+   "subtitle": "Ernst Haeckel",
+   "image": "jelly",
+   "tags": [
+    "mar",
+    "arte"
+   ],
+   "hours": 110,
+   "shelves": [
+    1,
+    5
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "Doce segundos sobre la arena",
+   "site": "Cuaderno de campo",
+   "excerpt": "El primer vuelo fue más corto que las alas de muchos aviones de hoy.",
+   "image": "flight",
+   "tags": [
+    "historia"
+   ],
+   "hours": 130,
+   "url": "https://reading.example/flight",
+   "meta": {
+    "readingMinutes": 4
+   }
+  },
+  {
+   "kind": "music",
+   "title": "Clair de lune",
+   "subtitle": "Claude Debussy",
+   "image": "lilies",
+   "tags": [
+    "clásico"
+   ],
+   "hours": 150,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/clair-de-lune",
+   "meta": {
+    "year": 1905
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Earthrise",
+   "subtitle": "NASA",
+   "image": "earthrise",
+   "tags": [
+    "espacio"
+   ],
+   "hours": 170,
+   "shelves": [
+    3
+   ]
+  },
+  {
+   "kind": "image",
+   "title": "Composición VIII",
+   "subtitle": "Wassily Kandinsky",
+   "image": "composition",
+   "tags": [
+    "arte"
+   ],
+   "hours": 190,
+   "shelves": [
+    5
+   ]
+  }
+ ],
+ "feeds": [
+  {
+   "title": "Sala de Lectura",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Cómo mirar un cuadro durante una hora",
+     "author": "Marta Reis",
+     "excerpt": "Siéntate, elige una esquina y espera. El cuadro cambia.",
+     "image": "lilies",
+     "hours": 1
+    },
+    {
+     "title": "La ola que cruzó el mundo",
+     "author": "Marta Reis",
+     "excerpt": "Un grabado hecho para ser barato se volvió una de las imágenes más conocidas.",
+     "image": "wave",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "title": "Orbit Archive",
+   "kind": "videos",
+   "entries": [
+    {
+     "title": "La Tierra asomando sobre la Luna",
+     "image": "earthrise",
+     "hours": 3,
+     "seconds": 912,
+     "video": true
+    },
+    {
+     "title": "Una foto de todo el planeta",
+     "image": "earth",
+     "hours": 27,
+     "seconds": 754,
+     "video": true
+    }
+   ]
+  },
+  {
+   "title": "Ciudad de noche",
+   "kind": "podcast",
+   "entries": [
+    {
+     "title": "Luces en el río",
+     "image": "nocturne",
+     "hours": 5,
+     "seconds": 2520
+    }
+   ]
+  },
+  {
+   "title": "Cuaderno de campo",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Una silla en pocas piezas",
+     "author": "Leo Hart",
+     "excerpt": "Vapor, madera de haya y una forma que se quedó.",
+     "image": "chair",
+     "hours": 11
+    },
+    {
+     "title": "Lo que las medusas enseñaron a un dibujante",
+     "author": "Leo Hart",
+     "image": "jelly",
+     "hours": 30,
+     "read": true
+    }
+   ]
+  }
+ ]
+}

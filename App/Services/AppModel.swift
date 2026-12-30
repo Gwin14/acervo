@@ -26,6 +26,7 @@ final class AppModel {
     let player = Player()
     let speaker = Speaker()
     let preferences = Preferences()
+    let pro = Pro()
     let network = NetworkStatus.shared
 
     var toast: Toast?
@@ -34,6 +35,8 @@ final class AppModel {
     var freshArrival: UUID?
     var pendingImport: ImportPlan?
     var alert: String?
+    /// Goes up when it is a good moment to ask for a review.
+    var reviewAsks = 0
 
     @ObservationIgnored private var learnQueue: [UUID] = []
     @ObservationIgnored private var isLearning = false
@@ -74,8 +77,13 @@ final class AppModel {
     func launch() async {
         guard !hasLaunched else { return }
         hasLaunched = true
+        pro.start()
         #if DEBUG
         if ProcessInfo.processInfo.environment["ACERVO_DEMO"] != nil { await Demo.fill(self) }
+        #if targetEnvironment(simulator)
+        Showcase.fill(self)
+        #endif
+        if let u = ProcessInfo.processInfo.environment["ACERVO_OPEN"].flatMap(URL.init(string:)) { handle(u) }
         #endif
         takeInbox()
         library.purgeTrash()
@@ -99,6 +107,23 @@ final class AppModel {
             if sync.mode == .automatic { await sync.syncNow() }
             await refreshFeedsIfStale()
         }
+        inviteToProOnce()
+    }
+
+    /// Said a single time, once the library is clearly in use. Every other offer answers something the person tried to do.
+    private func inviteToProOnce() {
+        guard !pro.isActive, !preferences.sawProInvite, preferences.hasOnboarded, !isLocked, router.sheet == nil, alert == nil,
+              preferences.memberSince < .now.addingTimeInterval(-3 * 86_400), library.itemCount >= 20 else { return }
+        preferences.sawProInvite = true
+        router.sheet = .paywall(.library)
+    }
+
+    /// After a few things were saved without trouble. The system decides whether anything shows up.
+    private func considerReview() {
+        let n = library.itemCount
+        guard n >= 12, preferences.reviewAskedAt.map({ $0 < .now.addingTimeInterval(-120 * 86_400) }) ?? true, preferences.memberSince < .now.addingTimeInterval(-86_400) else { return }
+        preferences.reviewAskedAt = .now
+        reviewAsks += 1
     }
 
     func takeInbox() {
@@ -137,6 +162,7 @@ final class AppModel {
         withAnimation(Motion.settle) { freshArrival = arrival.id }
         let text = count > 1 ? String(localized: "\(count) itens guardados") : arrival.wasDuplicate ? String(localized: "Você já tinha guardado isto") : String(localized: "Guardado em \(arrival.kind.pluralTitle)")
         show(Toast(text: text, itemID: count == 1 ? arrival.id : nil, isArrival: true))
+        if !arrival.wasDuplicate { considerReview() }
         Task {
             try? await Task.sleep(for: .seconds(2.6))
             if freshArrival == arrival.id { withAnimation(Motion.quick) { freshArrival = nil } }
@@ -248,6 +274,7 @@ final class AppModel {
         case "feeds": router.popToRoot(); if router.isCompact { router.tab = .feeds } else { router.place = .feeds }
         case "collections": router.popToRoot(); if router.isCompact { router.tab = .collections } else { router.place = .collections }
         case "card": router.sheet = .libraryCard
+        case "pro": router.sheet = .paywall(q.first { $0.name == "for" }?.value.flatMap(ProFeature.init) ?? .library)
         #if DEBUG && os(macOS)
         case "shot": Demo.snapshot(url)
         case "film": Demo.film(url)

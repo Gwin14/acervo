@@ -59,6 +59,9 @@ final class Preferences {
     var ownerName: String { didSet { store.set(ownerName, forKey: "ownerName") } }
     var showsMenuBar: Bool { didSet { store.set(showsMenuBar, forKey: "showsMenuBar") } }
     var usesHotKey: Bool { didSet { store.set(usesHotKey, forKey: "usesHotKey") } }
+    var sawProInvite: Bool { didSet { store.set(sawProInvite, forKey: "sawProInvite") } }
+    var reviewAskedAt: Date? { didSet { store.set(reviewAskedAt, forKey: "reviewAskedAt") } }
+    var questions: QuestionMeter { didSet { store.set(try? JSONEncoder().encode(questions), forKey: "questions") } }
     let memberSince: Date
 
     init() {
@@ -80,6 +83,9 @@ final class Preferences {
         ownerName = s.string(forKey: "ownerName") ?? ""
         showsMenuBar = s.bool(forKey: "showsMenuBar")
         usesHotKey = s.bool(forKey: "usesHotKey")
+        sawProInvite = s.bool(forKey: "sawProInvite")
+        reviewAskedAt = s.object(forKey: "reviewAskedAt") as? Date
+        questions = s.data(forKey: "questions").flatMap { try? JSONDecoder().decode(QuestionMeter.self, from: $0) } ?? QuestionMeter()
         if let d = s.object(forKey: "memberSince") as? Date { memberSince = d } else { memberSince = .now; s.set(Date.now, forKey: "memberSince") }
     }
 }

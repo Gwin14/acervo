@@ -32,8 +32,8 @@ struct ShelfProvider: TimelineProvider {
     }
 
     static let sample: [LibrarySnapshot.Entry] = [
-        sample(1, .music, "Samba Esquema Novo", "Jorge Ben", "#1D6A4B"), sample(2, .book, "Grande Sertão", "Guimarães Rosa", "#A6452F"),
-        sample(3, .movie, "Noite Americana", "1973", "#24506B"), sample(4, .article, "A cidade que guardava todos os livros", "Revista", "#E8E6DF"),
+        sample(1, .music, "Samba Esquema Novo", "Jorge Ben", "#1D6A4B"), sample(2, .book, String(localized: "Grande Sertão"), String(localized: "Guimarães Rosa"), "#A6452F"),
+        sample(3, .movie, String(localized: "Noite Americana"), "1973", "#24506B"), sample(4, .article, String(localized: "A cidade que guardava todos os livros do mundo"), String(localized: "Revista"), "#E8E6DF"),
     ]
     private static func sample(_ n: Int, _ k: ItemKind, _ t: String, _ s: String, _ c: String) -> LibrarySnapshot.Entry {
         LibrarySnapshot.Entry(id: UUID(uuidString: "00000000-0000-0000-0000-00000000020\(n)")!, kind: k, title: t, subtitle: s, palette: [HexColor(c)!])

@@ -1,0 +1,437 @@
+{
+ "reader": "Nora Ellis",
+ "shelves": [
+  {
+   "name": "Living room",
+   "symbol": "sofa"
+  },
+  {
+   "name": "Sea",
+   "symbol": "water.waves"
+  },
+  {
+   "name": "Read this winter",
+   "symbol": "books.vertical"
+  },
+  {
+   "name": "Space",
+   "symbol": "moon.stars"
+  },
+  {
+   "name": "Soundtrack",
+   "symbol": "headphones",
+   "smart": {
+    "tags": [],
+    "text": "",
+    "host": "",
+    "onlyFavorites": false,
+    "onlyLater": false,
+    "kinds": [
+     "music",
+     "podcast"
+    ]
+   }
+  },
+  {
+   "name": "Paintings",
+   "symbol": "photo.artframe"
+  }
+ ],
+ "items": [
+  {
+   "kind": "music",
+   "title": "La Mer",
+   "subtitle": "Claude Debussy",
+   "image": "wave",
+   "tags": [
+    "sea",
+    "classic"
+   ],
+   "hours": 1,
+   "favorite": true,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/la-mer",
+   "meta": {
+    "year": 1905,
+    "trackCount": 3
+   }
+  },
+  {
+   "kind": "article",
+   "title": "The city that kept every book in the world",
+   "subtitle": "Marta Reis",
+   "site": "The Reading Room",
+   "excerpt": "Scrolls found on board went to the scribes, who copied them line by line. The copy returned to the ship. The original often stayed on the shelf.",
+   "image": "alexandria",
+   "tags": [
+    "history"
+   ],
+   "hours": 3,
+   "shelves": [
+    2
+   ],
+   "url": "https://reading.example/alexandria",
+   "later": true,
+   "meta": {
+    "readingMinutes": 1
+   },
+   "summary": "How Alexandria copied the books of every ship that docked, and how a poet’s catalog kept them findable.",
+   "article": [
+    [
+     "i",
+     "alexandria-wide",
+     "",
+     "1.787"
+    ],
+    [
+     "p",
+     "Every ship that docked in Alexandria was searched. Not for gold or spices, but for books."
+    ],
+    [
+     "p",
+     "Scrolls found on board went to the scribes, who copied them line by line. The copy returned to the ship. The original often stayed on the shelf."
+    ],
+    [
+     "h",
+     "A shelf for everything"
+    ],
+    [
+     "p",
+     "The library kept poems next to maps, recipes next to star charts. What mattered was finding each one again."
+    ],
+    [
+     "p",
+     "The poet Callimachus is remembered for the answer: a catalog that described the collection, author by author."
+    ]
+   ],
+   "highlight": 4
+  },
+  {
+   "kind": "movie",
+   "title": "Metropolis",
+   "subtitle": "Fritz Lang",
+   "image": "metropolis",
+   "tags": [
+    "classic"
+   ],
+   "hours": 6,
+   "favorite": true,
+   "url": "https://film.example/metropolis",
+   "meta": {
+    "year": 1927,
+    "durationSeconds": 9180,
+    "director": "Fritz Lang"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Alice’s Adventures in Wonderland",
+   "subtitle": "Lewis Carroll",
+   "image": "alice",
+   "tags": [
+    "classic"
+   ],
+   "hours": 9,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/alice",
+   "meta": {
+    "year": 1865,
+    "pageCount": 192
+   }
+  },
+  {
+   "kind": "note",
+   "title": "Ideas for the living room",
+   "body": "Paint the back wall dark green. Swap the lamp for a paper one. Measure the shelf first.",
+   "tags": [
+    "home"
+   ],
+   "hours": 12,
+   "shelves": [
+    0
+   ]
+  },
+  {
+   "kind": "video",
+   "title": "Our planet, seen from Apollo 17",
+   "subtitle": "Orbit Archive",
+   "image": "earth",
+   "tags": [
+    "space"
+   ],
+   "hours": 20,
+   "later": true,
+   "shelves": [
+    3
+   ],
+   "url": "https://video.example/earth",
+   "meta": {
+    "durationSeconds": 754
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Almond Blossom",
+   "subtitle": "Vincent van Gogh",
+   "image": "almond",
+   "tags": [
+    "art",
+    "home"
+   ],
+   "hours": 26,
+   "shelves": [
+    0,
+    5
+   ],
+   "favorite": true
+  },
+  {
+   "kind": "game",
+   "title": "Red Mountain",
+   "image": "fuji",
+   "tags": [
+    "puzzle"
+   ],
+   "hours": 32,
+   "url": "https://games.example/red-mountain",
+   "meta": {
+    "platform": "Mac, iPhone",
+    "year": 2026
+   }
+  },
+  {
+   "kind": "product",
+   "title": "Bentwood chair",
+   "subtitle": "Vienna",
+   "image": "chair",
+   "tags": [
+    "home"
+   ],
+   "hours": 40,
+   "shelves": [
+    0
+   ],
+   "url": "https://shop.example/chair",
+   "meta": {
+    "price": "$240"
+   }
+  },
+  {
+   "kind": "podcast",
+   "title": "City at Night",
+   "subtitle": "Lights on the river",
+   "image": "nocturne",
+   "hours": 50,
+   "url": "https://audio.example/night",
+   "meta": {
+    "durationSeconds": 2520
+   }
+  },
+  {
+   "kind": "code",
+   "title": "masonry.swift",
+   "body": "func masonry(_ items: [Item], columns: Int) -> [[Item]] {\n    var out = Array(repeating: [Item](), count: columns)\n    for (i, item) in items.enumerated() {\n        out[i % columns].append(item)\n    }\n    return out\n}",
+   "tags": [
+    "swift"
+   ],
+   "hours": 60,
+   "meta": {
+    "programmingLanguage": "Swift"
+   }
+  },
+  {
+   "kind": "image",
+   "title": "The Kiss",
+   "subtitle": "Gustav Klimt",
+   "image": "kiss",
+   "tags": [
+    "art"
+   ],
+   "hours": 70,
+   "shelves": [
+    5
+   ]
+  },
+  {
+   "kind": "social",
+   "title": "",
+   "subtitle": "Ana Duarte",
+   "body": "Saved for a rainy Sunday: one old film, one long read, one record from start to finish.",
+   "hours": 80,
+   "url": "https://social.example/ana/1",
+   "meta": {
+    "handle": "@anaduarte",
+    "network": "Social"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Frankenstein",
+   "subtitle": "Mary Shelley",
+   "image": "frankenstein",
+   "tags": [
+    "classic"
+   ],
+   "hours": 95,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/frankenstein",
+   "meta": {
+    "year": 1818,
+    "pageCount": 280
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Discomedusae",
+   "subtitle": "Ernst Haeckel",
+   "image": "jelly",
+   "tags": [
+    "sea",
+    "art"
+   ],
+   "hours": 110,
+   "shelves": [
+    1,
+    5
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "Twelve seconds above the sand",
+   "site": "Field Notes",
+   "excerpt": "The first flight was shorter than the wings of many planes today.",
+   "image": "flight",
+   "tags": [
+    "history"
+   ],
+   "hours": 130,
+   "url": "https://reading.example/flight",
+   "meta": {
+    "readingMinutes": 4
+   }
+  },
+  {
+   "kind": "music",
+   "title": "Clair de lune",
+   "subtitle": "Claude Debussy",
+   "image": "lilies",
+   "tags": [
+    "classic"
+   ],
+   "hours": 150,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/clair-de-lune",
+   "meta": {
+    "year": 1905
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Earthrise",
+   "subtitle": "NASA",
+   "image": "earthrise",
+   "tags": [
+    "space"
+   ],
+   "hours": 170,
+   "shelves": [
+    3
+   ]
+  },
+  {
+   "kind": "image",
+   "title": "Composition 8",
+   "subtitle": "Wassily Kandinsky",
+   "image": "composition",
+   "tags": [
+    "art"
+   ],
+   "hours": 190,
+   "shelves": [
+    5
+   ]
+  }
+ ],
+ "feeds": [
+  {
+   "title": "The Reading Room",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "How to look at one painting for an hour",
+     "author": "Marta Reis",
+     "excerpt": "Sit down, pick a corner and wait. The picture changes.",
+     "image": "lilies",
+     "hours": 1
+    },
+    {
+     "title": "The wave that crossed the world",
+     "author": "Marta Reis",
+     "excerpt": "A print made to be cheap became one of the best-known images there is.",
+     "image": "wave",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "title": "Orbit Archive",
+   "kind": "videos",
+   "entries": [
+    {
+     "title": "Earth rising over the Moon",
+     "image": "earthrise",
+     "hours": 3,
+     "seconds": 912,
+     "video": true
+    },
+    {
+     "title": "One photo of the whole planet",
+     "image": "earth",
+     "hours": 27,
+     "seconds": 754,
+     "video": true
+    }
+   ]
+  },
+  {
+   "title": "City at Night",
+   "kind": "podcast",
+   "entries": [
+    {
+     "title": "Lights on the river",
+     "image": "nocturne",
+     "hours": 5,
+     "seconds": 2520
+    }
+   ]
+  },
+  {
+   "title": "Field Notes",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "A chair in a few parts",
+     "author": "Leo Hart",
+     "excerpt": "Steam, beech wood and a shape that never left.",
+     "image": "chair",
+     "hours": 11
+    },
+    {
+     "title": "What jellyfish taught a draftsman",
+     "author": "Leo Hart",
+     "image": "jelly",
+     "hours": 30,
+     "read": true
+    }
+   ]
+  }
+ ]
+}

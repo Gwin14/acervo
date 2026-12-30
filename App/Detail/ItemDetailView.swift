@@ -159,7 +159,7 @@ struct ItemDetail: View {
         if let y = m.year { out.append(("calendar", String(y))) }
         if let d = item.kind == .movie ? m.runtimeText : m.durationText { out.append(("clock", d)) }
         if let r = m.readingMinutes { out.append(("text.alignleft", String(localized: "\(r) min de leitura"))) }
-        if let r = m.ratingText { out.append(("star.fill", m.ratingScale.map { "\(r) de \($0.formatted())" } ?? r)) }
+        if let r = m.ratingText { out.append(("star.fill", m.ratingScale.map { String(localized: "\(r) de \($0.formatted())", comment: "Rating, as in 4 out of 5") } ?? r)) }
         if let p = m.pageCount { out.append(("book.pages", String(localized: "\(p) páginas"))) }
         if let t = m.trackCount, t > 1 { out.append(item.kind == .podcast ? ("waveform", String(localized: "\(t) episódios")) : ("music.note.list", String(localized: "\(t) faixas"))) }
         if let s = m.stars { out.append(("star", s.formatted(.number.notation(.compactName)))) }

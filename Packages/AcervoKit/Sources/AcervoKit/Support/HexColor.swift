@@ -80,20 +80,20 @@ public struct HexColor: Codable, Sendable, Hashable {
                         b: min(max(c.b, brightness.lowerBound), brightness.upperBound))
     }
 
-    /// The everyday color name, so "capa verde" finds green covers.
+    /// The everyday color names in every language of the app, so "capa verde" and "green" both find green covers.
     public var familyName: String {
         let c = hsb
-        if c.b < 0.16 { return "preto black" }
-        if c.s < 0.12 { return c.b > 0.86 ? "branco white" : "cinza gray" }
+        if c.b < 0.16 { return "preto black negro noir schwarz nero" }
+        if c.s < 0.12 { return c.b > 0.86 ? "branco white blanco blanc weiss weiß bianco" : "cinza gray grey gris grau grigio" }
         switch c.h {
-        case ..<14, 346...: return "vermelho red"
-        case ..<42: return c.b < 0.55 ? "marrom brown" : "laranja orange"
-        case ..<68: return "amarelo yellow"
-        case ..<165: return "verde green"
-        case ..<195: return "ciano cyan"
-        case ..<255: return "azul blue"
-        case ..<292: return "roxo purple"
-        default: return "rosa pink"
+        case ..<14, 346...: return "vermelho red rojo rouge rot rosso"
+        case ..<42: return c.b < 0.55 ? "marrom brown marrón marron braun marrone" : "laranja orange naranja arancione"
+        case ..<68: return "amarelo yellow amarillo jaune gelb giallo"
+        case ..<165: return "verde green vert grün"
+        case ..<195: return "ciano cyan cian türkis"
+        case ..<255: return "azul blue bleu blau blu"
+        case ..<292: return "roxo purple morado violet lila viola"
+        default: return "rosa pink rose"
         }
     }
 }

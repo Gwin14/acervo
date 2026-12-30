@@ -12,6 +12,7 @@ struct EpisodesSection: View {
     @State private var show: ParsedFeed?
     @State private var failed = false
     @State private var shown = 4
+    @State private var wall: ProFeature?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -42,6 +43,7 @@ struct EpisodesSection: View {
             }
         }
         .task(id: address) { await load() }
+        .paywall($wall) { follow() }
     }
 
     private var isFollowed: Bool { feeds.contains { $0.urlString == address.absoluteString } }
@@ -79,6 +81,7 @@ struct EpisodesSection: View {
 
     private func follow() {
         guard let show else { return }
+        guard app.pro.access.allowsFeed(following: feeds.count) else { wall = .feeds; return }
         app.library.follow(FeedFinder.describe(show, url: address))
         Haptic.success.play()
     }

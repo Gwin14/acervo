@@ -1,0 +1,437 @@
+{
+ "reader": "Giulia Conti",
+ "shelves": [
+  {
+   "name": "Salotto",
+   "symbol": "sofa"
+  },
+  {
+   "name": "Mare",
+   "symbol": "water.waves"
+  },
+  {
+   "name": "Letture d’inverno",
+   "symbol": "books.vertical"
+  },
+  {
+   "name": "Spazio",
+   "symbol": "moon.stars"
+  },
+  {
+   "name": "Colonna sonora",
+   "symbol": "headphones",
+   "smart": {
+    "tags": [],
+    "text": "",
+    "host": "",
+    "onlyFavorites": false,
+    "onlyLater": false,
+    "kinds": [
+     "music",
+     "podcast"
+    ]
+   }
+  },
+  {
+   "name": "Dipinti",
+   "symbol": "photo.artframe"
+  }
+ ],
+ "items": [
+  {
+   "kind": "music",
+   "title": "La Mer",
+   "subtitle": "Claude Debussy",
+   "image": "wave",
+   "tags": [
+    "mare",
+    "classico"
+   ],
+   "hours": 1,
+   "favorite": true,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/la-mer",
+   "meta": {
+    "year": 1905,
+    "trackCount": 3
+   }
+  },
+  {
+   "kind": "article",
+   "title": "La città che custodiva tutti i libri del mondo",
+   "subtitle": "Marta Reis",
+   "site": "Sala di lettura",
+   "excerpt": "I rotoli trovati a bordo andavano agli scribi, che li copiavano riga per riga. La copia tornava sulla nave. L’originale restava spesso sullo scaffale.",
+   "image": "alexandria",
+   "tags": [
+    "storia"
+   ],
+   "hours": 3,
+   "shelves": [
+    2
+   ],
+   "url": "https://reading.example/alexandria",
+   "later": true,
+   "meta": {
+    "readingMinutes": 1
+   },
+   "summary": "Come Alessandria copiava i libri di ogni nave, e come il catalogo di un poeta aiutava a ritrovarli.",
+   "article": [
+    [
+     "i",
+     "alexandria-wide",
+     "",
+     "1.787"
+    ],
+    [
+     "p",
+     "Ogni nave che attraccava ad Alessandria veniva perquisita. Nessuno cercava oro o spezie, ma libri."
+    ],
+    [
+     "p",
+     "I rotoli trovati a bordo andavano agli scribi, che li copiavano riga per riga. La copia tornava sulla nave. L’originale restava spesso sullo scaffale."
+    ],
+    [
+     "h",
+     "Uno scaffale per tutto"
+    ],
+    [
+     "p",
+     "La biblioteca teneva poesie accanto alle mappe, ricette accanto alle carte del cielo. Contava ritrovare ogni cosa."
+    ],
+    [
+     "p",
+     "Il poeta Callimaco è ricordato per la risposta: un catalogo che descriveva la raccolta, autore per autore."
+    ]
+   ],
+   "highlight": 4
+  },
+  {
+   "kind": "movie",
+   "title": "Metropolis",
+   "subtitle": "Fritz Lang",
+   "image": "metropolis",
+   "tags": [
+    "classico"
+   ],
+   "hours": 6,
+   "favorite": true,
+   "url": "https://film.example/metropolis",
+   "meta": {
+    "year": 1927,
+    "durationSeconds": 9180,
+    "director": "Fritz Lang"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Alice nel paese delle meraviglie",
+   "subtitle": "Lewis Carroll",
+   "image": "alice",
+   "tags": [
+    "classico"
+   ],
+   "hours": 9,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/alice",
+   "meta": {
+    "year": 1865,
+    "pageCount": 192
+   }
+  },
+  {
+   "kind": "note",
+   "title": "Idee per il salotto",
+   "body": "Dipingere la parete di fondo di verde scuro. Una lampada di carta. Prima misurare lo scaffale.",
+   "tags": [
+    "casa"
+   ],
+   "hours": 12,
+   "shelves": [
+    0
+   ]
+  },
+  {
+   "kind": "video",
+   "title": "Il nostro pianeta visto da Apollo 17",
+   "subtitle": "Orbit Archive",
+   "image": "earth",
+   "tags": [
+    "spazio"
+   ],
+   "hours": 20,
+   "later": true,
+   "shelves": [
+    3
+   ],
+   "url": "https://video.example/earth",
+   "meta": {
+    "durationSeconds": 754
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Mandorlo in fiore",
+   "subtitle": "Vincent van Gogh",
+   "image": "almond",
+   "tags": [
+    "arte",
+    "casa"
+   ],
+   "hours": 26,
+   "shelves": [
+    0,
+    5
+   ],
+   "favorite": true
+  },
+  {
+   "kind": "game",
+   "title": "Montagna Rossa",
+   "image": "fuji",
+   "tags": [
+    "puzzle"
+   ],
+   "hours": 32,
+   "url": "https://games.example/red-mountain",
+   "meta": {
+    "platform": "Mac, iPhone",
+    "year": 2026
+   }
+  },
+  {
+   "kind": "product",
+   "title": "Sedia in legno curvato",
+   "subtitle": "Vienna",
+   "image": "chair",
+   "tags": [
+    "casa"
+   ],
+   "hours": 40,
+   "shelves": [
+    0
+   ],
+   "url": "https://shop.example/chair",
+   "meta": {
+    "price": "229 €"
+   }
+  },
+  {
+   "kind": "podcast",
+   "title": "Città di notte",
+   "subtitle": "Luci sul fiume",
+   "image": "nocturne",
+   "hours": 50,
+   "url": "https://audio.example/night",
+   "meta": {
+    "durationSeconds": 2520
+   }
+  },
+  {
+   "kind": "code",
+   "title": "masonry.swift",
+   "body": "func masonry(_ items: [Item], columns: Int) -> [[Item]] {\n    var out = Array(repeating: [Item](), count: columns)\n    for (i, item) in items.enumerated() {\n        out[i % columns].append(item)\n    }\n    return out\n}",
+   "tags": [
+    "swift"
+   ],
+   "hours": 60,
+   "meta": {
+    "programmingLanguage": "Swift"
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Il bacio",
+   "subtitle": "Gustav Klimt",
+   "image": "kiss",
+   "tags": [
+    "arte"
+   ],
+   "hours": 70,
+   "shelves": [
+    5
+   ]
+  },
+  {
+   "kind": "social",
+   "title": "",
+   "subtitle": "Ana Duarte",
+   "body": "Per una domenica di pioggia: un vecchio film, una lunga lettura, un disco dall’inizio alla fine.",
+   "hours": 80,
+   "url": "https://social.example/ana/1",
+   "meta": {
+    "handle": "@anaduarte",
+    "network": "Social"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Frankenstein",
+   "subtitle": "Mary Shelley",
+   "image": "frankenstein",
+   "tags": [
+    "classico"
+   ],
+   "hours": 95,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/frankenstein",
+   "meta": {
+    "year": 1818,
+    "pageCount": 280
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Discomedusae",
+   "subtitle": "Ernst Haeckel",
+   "image": "jelly",
+   "tags": [
+    "mare",
+    "arte"
+   ],
+   "hours": 110,
+   "shelves": [
+    1,
+    5
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "Dodici secondi sopra la sabbia",
+   "site": "Appunti",
+   "excerpt": "Il primo volo fu più corto delle ali di molti aerei di oggi.",
+   "image": "flight",
+   "tags": [
+    "storia"
+   ],
+   "hours": 130,
+   "url": "https://reading.example/flight",
+   "meta": {
+    "readingMinutes": 4
+   }
+  },
+  {
+   "kind": "music",
+   "title": "Clair de lune",
+   "subtitle": "Claude Debussy",
+   "image": "lilies",
+   "tags": [
+    "classico"
+   ],
+   "hours": 150,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/clair-de-lune",
+   "meta": {
+    "year": 1905
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Earthrise",
+   "subtitle": "NASA",
+   "image": "earthrise",
+   "tags": [
+    "spazio"
+   ],
+   "hours": 170,
+   "shelves": [
+    3
+   ]
+  },
+  {
+   "kind": "image",
+   "title": "Composizione VIII",
+   "subtitle": "Wassily Kandinsky",
+   "image": "composition",
+   "tags": [
+    "arte"
+   ],
+   "hours": 190,
+   "shelves": [
+    5
+   ]
+  }
+ ],
+ "feeds": [
+  {
+   "title": "Sala di lettura",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Come guardare un quadro per un’ora",
+     "author": "Marta Reis",
+     "excerpt": "Siediti, scegli un angolo e aspetta. Il quadro cambia.",
+     "image": "lilies",
+     "hours": 1
+    },
+    {
+     "title": "L’onda che attraversò il mondo",
+     "author": "Marta Reis",
+     "excerpt": "Una stampa economica è diventata una delle immagini più note.",
+     "image": "wave",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "title": "Orbit Archive",
+   "kind": "videos",
+   "entries": [
+    {
+     "title": "La Terra che sorge sulla Luna",
+     "image": "earthrise",
+     "hours": 3,
+     "seconds": 912,
+     "video": true
+    },
+    {
+     "title": "Una foto dell’intero pianeta",
+     "image": "earth",
+     "hours": 27,
+     "seconds": 754,
+     "video": true
+    }
+   ]
+  },
+  {
+   "title": "Città di notte",
+   "kind": "podcast",
+   "entries": [
+    {
+     "title": "Luci sul fiume",
+     "image": "nocturne",
+     "hours": 5,
+     "seconds": 2520
+    }
+   ]
+  },
+  {
+   "title": "Appunti",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Una sedia in pochi pezzi",
+     "author": "Leo Hart",
+     "excerpt": "Vapore, faggio e una forma rimasta per sempre.",
+     "image": "chair",
+     "hours": 11
+    },
+    {
+     "title": "Cosa le meduse insegnarono a un disegnatore",
+     "author": "Leo Hart",
+     "image": "jelly",
+     "hours": 30,
+     "read": true
+    }
+   ]
+  }
+ ]
+}

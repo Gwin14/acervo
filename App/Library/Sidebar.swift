@@ -27,7 +27,7 @@ struct Sidebar: View {
                 row("Catálogos", "rectangle.stack.badge.plus", .catalogs, 0)
             }
             Section("Tipos", isExpanded: $showsKinds) {
-                ForEach(ItemKind.allCases.filter { kindCounts[$0.rawValue] != nil }) { k in row(k.pluralTitle, k.symbol, .scope(.kind(k)), kindCounts[k.rawValue] ?? 0) }
+                ForEach(ItemKind.allCases.filter { kindCounts[$0.rawValue] != nil }) { k in row("\(k.pluralTitle)", k.symbol, .scope(.kind(k)), kindCounts[k.rawValue] ?? 0) }
             }
             Section("Coleções", isExpanded: $showsCollections) {
                 ForEach(collections) { c in
@@ -84,7 +84,7 @@ struct Sidebar: View {
         return counts.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }.prefix(40).map { ($0.key, $0.value) }
     }
 
-    private func row(_ title: String, _ symbol: String, _ place: Place, _ count: Int) -> some View {
+    private func row(_ title: LocalizedStringKey, _ symbol: String, _ place: Place, _ count: Int) -> some View {
         Label(title, systemImage: symbol).badge(count).tag(place)
     }
 

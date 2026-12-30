@@ -19,6 +19,8 @@
 		86F17086FC983E744CCD91FE /* AcervoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B3C601C45E0C27F64775B898 /* AcervoKit */; };
 		97E37B88FD888FEF864F1F4D /* AcervoKit in Frameworks */ = {isa = PBXBuildFile; productRef = A83131501918EF0AA39D782A /* AcervoKit */; };
 		A366CDD9EFD86ED748D0C43E /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 972CF122ED51545214335F92 /* popup.js */; };
+		AC5E70000000000000000003 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = AC5E70000000000000000002 /* RevenueCat */; };
+		AC5E70000000000000000011 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AC5E70000000000000000010 /* Localizable.xcstrings */; };
 		CB8D6AA2E0B8BC2CC343DED2 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 3DC5F78BC819B97DFD852D6C /* background.js */; };
 		CB8EC50677D117FC0FACF51A /* AcervoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B563EE57628E1043C6A201B9 /* AcervoKit */; };
 		DD1DA4256A616F8FA81F0348 /* AcervoKit in Frameworks */ = {isa = PBXBuildFile; productRef = CABCEE89BABB18E2C0764F87 /* AcervoKit */; };
@@ -77,6 +79,7 @@
 		9B40EB9D819D07E7CB287A8F /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = _locales; path = SafariExtension/Resources/_locales; sourceTree = "<group>"; };
 		A6BE5B82D1F02128AC5FD7BB /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = SafariExtension/Resources/images; sourceTree = "<group>"; };
 		A726B57B36BBB57D112CC45C /* AcervoShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AcervoShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC5E70000000000000000010 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = Shared/Localizable.xcstrings; sourceTree = "<group>"; };
 		D2B9C556DF26A22E835E48C1 /* AcervoSafari.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AcervoSafari.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FC5174D92AF0C9023CBA4145 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = SafariExtension/Resources/popup.html; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -147,6 +150,7 @@
 			files = (
 				97E37B88FD888FEF864F1F4D /* AcervoKit in Frameworks */,
 				431916989EF82674CD1E0EBF /* AcervoDesign in Frameworks */,
+				AC5E70000000000000000003 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -156,6 +160,7 @@
 		32C05A4F31717B216441B92E = {
 			isa = PBXGroup;
 			children = (
+				AC5E70000000000000000010 /* Localizable.xcstrings */,
 				77CFDBDBD53A14E45CEA3A3E /* App */,
 				B539A9667C4B075D3CFDD219 /* ShareExtension */,
 				EE941EFE326B41FC8CDAF967 /* Widgets */,
@@ -220,6 +225,7 @@
 			packageProductDependencies = (
 				A83131501918EF0AA39D782A /* AcervoKit */,
 				5A985985A7D05080B8679B19 /* AcervoDesign */,
+				AC5E70000000000000000002 /* RevenueCat */,
 			);
 			productName = Acervo;
 			productReference = 5FD6833D9B852318B9B25E77 /* Acervo.app */;
@@ -308,17 +314,22 @@
 				LastUpgradeCheck = 2710;
 			};
 			buildConfigurationList = 626F995CD79AF19BC6FDDB00 /* Build configuration list for PBXProject "Acervo" */;
-			developmentRegion = "pt-BR";
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 				"pt-BR",
+				es,
+				fr,
+				de,
+				it,
 			);
 			mainGroup = 32C05A4F31717B216441B92E;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C82EA7CEBAD271C5D2417CF0 /* XCLocalSwiftPackageReference "Packages/AcervoKit" */,
+				AC5E70000000000000000001 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E168A54B8E5F94C487A61E34 /* Products */;
@@ -352,6 +363,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AC5E70000000000000000011 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -765,6 +777,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		AC5E70000000000000000001 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.115.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		37FABF66D4C172D3BEA57D0F /* AcervoDesign */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -785,6 +808,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C82EA7CEBAD271C5D2417CF0 /* XCLocalSwiftPackageReference "Packages/AcervoKit" */;
 			productName = AcervoKit;
+		};
+		AC5E70000000000000000002 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC5E70000000000000000001 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
 		};
 		B3C601C45E0C27F64775B898 /* AcervoKit */ = {
 			isa = XCSwiftPackageProductDependency;

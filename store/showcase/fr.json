@@ -1,0 +1,437 @@
+{
+ "reader": "Louise Morel",
+ "shelves": [
+  {
+   "name": "Salon",
+   "symbol": "sofa"
+  },
+  {
+   "name": "Mer",
+   "symbol": "water.waves"
+  },
+  {
+   "name": "À lire cet hiver",
+   "symbol": "books.vertical"
+  },
+  {
+   "name": "Espace",
+   "symbol": "moon.stars"
+  },
+  {
+   "name": "Bande-son",
+   "symbol": "headphones",
+   "smart": {
+    "tags": [],
+    "text": "",
+    "host": "",
+    "onlyFavorites": false,
+    "onlyLater": false,
+    "kinds": [
+     "music",
+     "podcast"
+    ]
+   }
+  },
+  {
+   "name": "Peintures",
+   "symbol": "photo.artframe"
+  }
+ ],
+ "items": [
+  {
+   "kind": "music",
+   "title": "La Mer",
+   "subtitle": "Claude Debussy",
+   "image": "wave",
+   "tags": [
+    "mer",
+    "classique"
+   ],
+   "hours": 1,
+   "favorite": true,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/la-mer",
+   "meta": {
+    "year": 1905,
+    "trackCount": 3
+   }
+  },
+  {
+   "kind": "article",
+   "title": "La ville qui gardait tous les livres du monde",
+   "subtitle": "Marta Reis",
+   "site": "La Salle de lecture",
+   "excerpt": "Les rouleaux trouvés à bord allaient aux scribes, qui les recopiaient ligne par ligne. La copie repartait avec le navire. L’original restait souvent sur l’étagère.",
+   "image": "alexandria",
+   "tags": [
+    "histoire"
+   ],
+   "hours": 3,
+   "shelves": [
+    2
+   ],
+   "url": "https://reading.example/alexandria",
+   "later": true,
+   "meta": {
+    "readingMinutes": 1
+   },
+   "summary": "Comment Alexandrie copiait les livres de chaque navire, et comment le catalogue d’un poète aidait à les retrouver.",
+   "article": [
+    [
+     "i",
+     "alexandria-wide",
+     "",
+     "1.787"
+    ],
+    [
+     "p",
+     "Chaque navire qui accostait à Alexandrie était fouillé. On n’y cherchait ni or ni épices, mais des livres."
+    ],
+    [
+     "p",
+     "Les rouleaux trouvés à bord allaient aux scribes, qui les recopiaient ligne par ligne. La copie repartait avec le navire. L’original restait souvent sur l’étagère."
+    ],
+    [
+     "h",
+     "Une étagère pour tout"
+    ],
+    [
+     "p",
+     "La bibliothèque rangeait les poèmes près des cartes, les recettes près des cartes du ciel. L’important était de retrouver chaque chose."
+    ],
+    [
+     "p",
+     "Le poète Callimaque reste connu pour la réponse : un catalogue qui décrivait la collection, auteur par auteur."
+    ]
+   ],
+   "highlight": 4
+  },
+  {
+   "kind": "movie",
+   "title": "Metropolis",
+   "subtitle": "Fritz Lang",
+   "image": "metropolis",
+   "tags": [
+    "classique"
+   ],
+   "hours": 6,
+   "favorite": true,
+   "url": "https://film.example/metropolis",
+   "meta": {
+    "year": 1927,
+    "durationSeconds": 9180,
+    "director": "Fritz Lang"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Alice au pays des merveilles",
+   "subtitle": "Lewis Carroll",
+   "image": "alice",
+   "tags": [
+    "classique"
+   ],
+   "hours": 9,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/alice",
+   "meta": {
+    "year": 1865,
+    "pageCount": 192
+   }
+  },
+  {
+   "kind": "note",
+   "title": "Idées pour le salon",
+   "body": "Peindre le mur du fond en vert foncé. Remplacer la lampe par une en papier. Mesurer l’étagère avant.",
+   "tags": [
+    "maison"
+   ],
+   "hours": 12,
+   "shelves": [
+    0
+   ]
+  },
+  {
+   "kind": "video",
+   "title": "Notre planète vue d’Apollo 17",
+   "subtitle": "Orbit Archive",
+   "image": "earth",
+   "tags": [
+    "espace"
+   ],
+   "hours": 20,
+   "later": true,
+   "shelves": [
+    3
+   ],
+   "url": "https://video.example/earth",
+   "meta": {
+    "durationSeconds": 754
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Amandier en fleurs",
+   "subtitle": "Vincent van Gogh",
+   "image": "almond",
+   "tags": [
+    "art",
+    "maison"
+   ],
+   "hours": 26,
+   "shelves": [
+    0,
+    5
+   ],
+   "favorite": true
+  },
+  {
+   "kind": "game",
+   "title": "Montagne rouge",
+   "image": "fuji",
+   "tags": [
+    "puzzle"
+   ],
+   "hours": 32,
+   "url": "https://games.example/red-mountain",
+   "meta": {
+    "platform": "Mac, iPhone",
+    "year": 2026
+   }
+  },
+  {
+   "kind": "product",
+   "title": "Chaise en bois courbé",
+   "subtitle": "Vienna",
+   "image": "chair",
+   "tags": [
+    "maison"
+   ],
+   "hours": 40,
+   "shelves": [
+    0
+   ],
+   "url": "https://shop.example/chair",
+   "meta": {
+    "price": "229 €"
+   }
+  },
+  {
+   "kind": "podcast",
+   "title": "La Ville la nuit",
+   "subtitle": "Lumières sur le fleuve",
+   "image": "nocturne",
+   "hours": 50,
+   "url": "https://audio.example/night",
+   "meta": {
+    "durationSeconds": 2520
+   }
+  },
+  {
+   "kind": "code",
+   "title": "masonry.swift",
+   "body": "func masonry(_ items: [Item], columns: Int) -> [[Item]] {\n    var out = Array(repeating: [Item](), count: columns)\n    for (i, item) in items.enumerated() {\n        out[i % columns].append(item)\n    }\n    return out\n}",
+   "tags": [
+    "swift"
+   ],
+   "hours": 60,
+   "meta": {
+    "programmingLanguage": "Swift"
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Le Baiser",
+   "subtitle": "Gustav Klimt",
+   "image": "kiss",
+   "tags": [
+    "art"
+   ],
+   "hours": 70,
+   "shelves": [
+    5
+   ]
+  },
+  {
+   "kind": "social",
+   "title": "",
+   "subtitle": "Ana Duarte",
+   "body": "Gardé pour un dimanche de pluie : un vieux film, une longue lecture, un disque en entier.",
+   "hours": 80,
+   "url": "https://social.example/ana/1",
+   "meta": {
+    "handle": "@anaduarte",
+    "network": "Social"
+   }
+  },
+  {
+   "kind": "book",
+   "title": "Frankenstein",
+   "subtitle": "Mary Shelley",
+   "image": "frankenstein",
+   "tags": [
+    "classique"
+   ],
+   "hours": 95,
+   "shelves": [
+    2
+   ],
+   "url": "https://books.example/frankenstein",
+   "meta": {
+    "year": 1818,
+    "pageCount": 280
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Discomedusae",
+   "subtitle": "Ernst Haeckel",
+   "image": "jelly",
+   "tags": [
+    "mer",
+    "art"
+   ],
+   "hours": 110,
+   "shelves": [
+    1,
+    5
+   ]
+  },
+  {
+   "kind": "article",
+   "title": "Douze secondes au-dessus du sable",
+   "site": "Carnet de terrain",
+   "excerpt": "Le premier vol fut plus court que les ailes de bien des avions actuels.",
+   "image": "flight",
+   "tags": [
+    "histoire"
+   ],
+   "hours": 130,
+   "url": "https://reading.example/flight",
+   "meta": {
+    "readingMinutes": 4
+   }
+  },
+  {
+   "kind": "music",
+   "title": "Clair de lune",
+   "subtitle": "Claude Debussy",
+   "image": "lilies",
+   "tags": [
+    "classique"
+   ],
+   "hours": 150,
+   "shelves": [
+    1
+   ],
+   "url": "https://music.example/clair-de-lune",
+   "meta": {
+    "year": 1905
+   }
+  },
+  {
+   "kind": "image",
+   "title": "Earthrise",
+   "subtitle": "NASA",
+   "image": "earthrise",
+   "tags": [
+    "espace"
+   ],
+   "hours": 170,
+   "shelves": [
+    3
+   ]
+  },
+  {
+   "kind": "image",
+   "title": "Composition VIII",
+   "subtitle": "Wassily Kandinsky",
+   "image": "composition",
+   "tags": [
+    "art"
+   ],
+   "hours": 190,
+   "shelves": [
+    5
+   ]
+  }
+ ],
+ "feeds": [
+  {
+   "title": "La Salle de lecture",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Regarder un tableau pendant une heure",
+     "author": "Marta Reis",
+     "excerpt": "Asseyez-vous, choisissez un coin et attendez. Le tableau change.",
+     "image": "lilies",
+     "hours": 1
+    },
+    {
+     "title": "La vague qui a traversé le monde",
+     "author": "Marta Reis",
+     "excerpt": "Une estampe bon marché est devenue l’une des images les plus connues.",
+     "image": "wave",
+     "hours": 7
+    }
+   ]
+  },
+  {
+   "title": "Orbit Archive",
+   "kind": "videos",
+   "entries": [
+    {
+     "title": "La Terre se lève sur la Lune",
+     "image": "earthrise",
+     "hours": 3,
+     "seconds": 912,
+     "video": true
+    },
+    {
+     "title": "Une photo de la planète entière",
+     "image": "earth",
+     "hours": 27,
+     "seconds": 754,
+     "video": true
+    }
+   ]
+  },
+  {
+   "title": "La Ville la nuit",
+   "kind": "podcast",
+   "entries": [
+    {
+     "title": "Lumières sur le fleuve",
+     "image": "nocturne",
+     "hours": 5,
+     "seconds": 2520
+    }
+   ]
+  },
+  {
+   "title": "Carnet de terrain",
+   "kind": "articles",
+   "entries": [
+    {
+     "title": "Une chaise en quelques pièces",
+     "author": "Leo Hart",
+     "excerpt": "De la vapeur, du hêtre et une forme qui est restée.",
+     "image": "chair",
+     "hours": 11
+    },
+    {
+     "title": "Ce que les méduses ont appris à un dessinateur",
+     "author": "Leo Hart",
+     "image": "jelly",
+     "hours": 30,
+     "read": true
+    }
+   ]
+  }
+ ]
+}

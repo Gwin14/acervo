@@ -1,0 +1,55 @@
+{
+  "name": {
+    "message": "Acervo"
+  },
+  "description": {
+    "message": "Sichere Seiten, Links und Bilder in deiner Bibliothek."
+  },
+  "save": {
+    "message": "In Acervo sichern"
+  },
+  "save_link": {
+    "message": "Link in Acervo sichern"
+  },
+  "save_image": {
+    "message": "Bild in Acervo sichern"
+  },
+  "save_page": {
+    "message": "Seite in Acervo sichern"
+  },
+  "saving": {
+    "message": "Wird gesichert"
+  },
+  "saved": {
+    "message": "Gesichert in $KIND$",
+    "placeholders": {
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "failed": {
+    "message": "Sichern gerade nicht möglich"
+  },
+  "note": {
+    "message": "Notiz hinzufügen"
+  },
+  "no_shelf": {
+    "message": "Keine Sammlung"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "refused": {
+    "message": "Dieser Tab hat keine Webadresse"
+  },
+  "refused_why": {
+    "message": "Öffne eine Website und versuche es noch einmal."
+  },
+  "failed_why": {
+    "message": "Öffne Acervo einmal und versuche es noch einmal."
+  },
+  "again": {
+    "message": "Erneut versuchen"
+  }
+}

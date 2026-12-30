@@ -12,6 +12,8 @@ public struct ParsedEntry: Sendable, Hashable {
     public var videoID: String?
     public var durationSeconds = 0
     public var publishedAt = Date.distantPast
+
+    public init() {}
 }
 
 public struct ParsedFeed: Sendable {

@@ -32,7 +32,7 @@ struct SearchView: View {
     @State private var width: CGFloat = 0
     @AppStorage("search.recent") private var recentJoined = ""
 
-    private static let colors: [(String, String, String)] = [("vermelho", "#B5413A", "Vermelho"), ("laranja", "#CF7F34", "Laranja"), ("amarelo", "#D9B53B", "Amarelo"), ("verde", "#3E8A63", "Verde"), ("azul", "#3B6FA3", "Azul"), ("roxo", "#6F5694", "Roxo"), ("rosa", "#C27391", "Rosa"), ("marrom", "#7B5740", "Marrom"), ("preto", "#1E2020", "Preto"), ("branco", "#F4F4F2", "Branco")]
+    private static let colors: [(name: String, hex: String)] = [(String(localized: "Vermelho"), "#B5413A"), (String(localized: "Laranja"), "#CF7F34"), (String(localized: "Amarelo"), "#D9B53B"), (String(localized: "Verde"), "#3E8A63"), (String(localized: "Azul"), "#3B6FA3"), (String(localized: "Roxo"), "#6F5694"), (String(localized: "Rosa"), "#C27391"), (String(localized: "Marrom"), "#7B5740"), (String(localized: "Preto"), "#1E2020"), (String(localized: "Branco"), "#F4F4F2")]
 
     var body: some View {
         let router = app.router
@@ -87,8 +87,8 @@ struct SearchView: View {
         }
         block("Cores das capas") {
             FlowLayout(spacing: 12) {
-                ForEach(Self.colors, id: \.0) { c in
-                    Button { app.router.searchText = c.0 } label: { Circle().fill(Color(HexColor(c.1)!)).frame(width: 38, height: 38).overlay(Circle().strokeBorder(.primary.opacity(0.14), lineWidth: 1)).frame(width: 44, height: 44) }.buttonStyle(PressStyle(scale: 0.9)).accessibilityLabel(Text(c.2))
+                ForEach(Self.colors, id: \.hex) { c in
+                    Button { app.router.searchText = c.name.lowercased() } label: { Circle().fill(Color(HexColor(c.hex)!)).frame(width: 38, height: 38).overlay(Circle().strokeBorder(.primary.opacity(0.14), lineWidth: 1)).frame(width: 44, height: 44) }.buttonStyle(PressStyle(scale: 0.9)).accessibilityLabel(Text(c.name))
                 }
             }
         }
